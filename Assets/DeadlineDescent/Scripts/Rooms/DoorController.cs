@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 namespace DeadlineDescent
@@ -15,10 +16,12 @@ namespace DeadlineDescent
 
         private bool locked;
         private SpriteRenderer spriteRenderer;
+        private Vector3 baseScale;
 
         private void Awake()
         {
             spriteRenderer = GetComponent<SpriteRenderer>();
+            baseScale = transform.localScale;
             SetLocked(startsLocked);
         }
 
@@ -31,6 +34,12 @@ namespace DeadlineDescent
             }
 
             spriteRenderer.color = locked ? lockedColor : unlockedColor;
+
+            if (!locked && Application.isPlaying)
+            {
+                StopAllCoroutines();
+                StartCoroutine(PlayUnlockPulse());
+            }
         }
 
         private void OnTriggerEnter2D(Collider2D other)
@@ -43,6 +52,7 @@ namespace DeadlineDescent
             if (locked)
             {
                 UIManager.Instance?.SetObjective("Defeat the professors before leaving");
+                UIManager.Instance?.ShowFeedback("Door locked: clear the room first.");
                 return;
             }
 
@@ -59,6 +69,22 @@ namespace DeadlineDescent
                     : targetSpawnPosition;
                 GameManager.Instance?.EnterRoom(targetRoom, spawn);
             }
+        }
+
+        private IEnumerator PlayUnlockPulse()
+        {
+            float duration = 0.25f;
+            float elapsed = 0f;
+
+            while (elapsed < duration)
+            {
+                elapsed += Time.deltaTime;
+                float pulse = 1f + Mathf.Sin(elapsed / duration * Mathf.PI) * 0.12f;
+                transform.localScale = baseScale * pulse;
+                yield return null;
+            }
+
+            transform.localScale = baseScale;
         }
     }
 }

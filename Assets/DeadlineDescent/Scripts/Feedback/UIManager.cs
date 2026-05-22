@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections;
 
 namespace DeadlineDescent
 {
@@ -11,10 +12,14 @@ namespace DeadlineDescent
         public GameObject messagePanel;
         public Text healthText;
         public Text objectiveText;
+        public GameObject feedbackPanel;
+        public Text feedbackText;
         public Text messageTitleText;
         public Text messageBodyText;
         public Button restartButton;
         public Button menuButton;
+
+        private Coroutine feedbackRoutine;
 
         private void Awake()
         {
@@ -44,6 +49,11 @@ namespace DeadlineDescent
             if (messagePanel != null)
             {
                 messagePanel.SetActive(false);
+            }
+
+            if (feedbackPanel != null)
+            {
+                feedbackPanel.SetActive(false);
             }
         }
 
@@ -78,15 +88,39 @@ namespace DeadlineDescent
             }
 
             current = Mathf.Clamp(current, 0, max);
-            healthText.text = $"Health: {current}/{max}";
+            healthText.text = $"Health: {current} / {max}";
         }
 
         public void SetObjective(string objective)
         {
             if (objectiveText != null)
             {
-                objectiveText.text = objective;
+                objectiveText.text = $"Objective: {objective}";
             }
+        }
+
+        public void ShowFeedback(string message)
+        {
+            if (feedbackPanel == null || feedbackText == null)
+            {
+                return;
+            }
+
+            if (feedbackRoutine != null)
+            {
+                StopCoroutine(feedbackRoutine);
+            }
+
+            feedbackRoutine = StartCoroutine(ShowFeedbackRoutine(message));
+        }
+
+        private IEnumerator ShowFeedbackRoutine(string message)
+        {
+            feedbackText.text = message;
+            feedbackPanel.SetActive(true);
+            yield return new WaitForSeconds(2.2f);
+            feedbackPanel.SetActive(false);
+            feedbackRoutine = null;
         }
     }
 }

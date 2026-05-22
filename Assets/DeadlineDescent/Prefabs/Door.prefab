@@ -156,5 +156,5 @@ MonoBehaviour:
   finalExit: 0
   startsLocked: 1
   targetSpawnPosition: {x: 0, y: 0}
-  lockedColor: {r: 0.85, g: 0.15, b: 0.15, a: 1}
-  unlockedColor: {r: 0.15, g: 0.85, b: 0.35, a: 1}
+  lockedColor: {r: 0.95, g: 0.05, b: 0.08, a: 1}
+  unlockedColor: {r: 0.05, g: 0.95, b: 0.22, a: 1}

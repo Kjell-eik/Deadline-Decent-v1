@@ -83,6 +83,7 @@ namespace DeadlineDescent
             }
 
             uiManager?.SetObjective(room.CurrentObjective);
+            uiManager?.ShowFeedback($"{room.roomName}: {room.CurrentObjective}");
         }
 
         public void NotifyRoomCleared(RoomManager room)
@@ -134,7 +135,7 @@ namespace DeadlineDescent
 
             CurrentState = GameState.GameOver;
             audioManager?.Play(FeedbackCue.GameOver);
-            uiManager?.ShowStateMessage("Game Over", "Your stress reached the limit.\nPress R or click Restart to try again.");
+            uiManager?.ShowStateMessage("Game Over", "Health reached 0.\nPress R or click Restart to try again.");
         }
 
         public void RestartGame()

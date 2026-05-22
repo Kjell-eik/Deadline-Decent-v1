@@ -1,25 +1,106 @@
 # Deadline Descent Implementation Notes
 
-This Unity project implements the first stable vertical slice described in the Production GDD.
+This Unity project is a polished vertical slice for the CSE360 Production GDD. It keeps the original gameplay scope small: clear two connected student-life rooms, survive with 3 health, and reach the final exit.
+
+## Scenes
+
+- `Assets/DeadlineDescent/Scenes/MainMenu.unity`: title screen, goal, controls, Start, and Exit.
+- `Assets/DeadlineDescent/Scenes/GameScene.unity`: the playable game with Room 1 - Cafeteria and Room 2 - Lecture Hall.
+
+Both scenes are included in Build Settings. The menu loads `GameScene`, and restart reloads `GameScene`.
+
+## Game Flow
+
+1. Start from the main menu.
+2. Enter the cafeteria.
+3. Move, dodge, and shoot professor enemies.
+4. When all enemies in the room are defeated, the door turns green and unlocks.
+5. Enter the lecture hall and clear the second room.
+6. Enter the final green exit to win.
+7. If health reaches 0, the game over panel appears.
 
 ## Controls
 
 - Move: WASD or arrow keys
 - Shoot: Spacebar or left mouse button
-- Restart after win or game over: R
-- Menu buttons support mouse clicks
+- Restart after win or game over: R or the Restart button
+- Return to menu: Menu button on the end-state panel
 
-## Implemented Scope
+## Main Scripts
 
-- Main menu and gameplay scenes
-- Two room-based levels: cafeteria and lecture room
-- Student player movement, facing, and projectile shooting
-- Professor enemies with readable chase behavior
-- Three-point health system
-- Locked doors that unlock when all enemies in the active room are defeated
-- Game over, win, menu return, and restart flow
-- Basic HUD, objective text, visual feedback, and audio feedback
+- `GameManager`: game state, health, room entry, win, game over, restart, and menu return.
+- `PlayerController`: top-down movement, facing direction, bounds, and damage flash.
+- `PlayerShooting`: player projectile firing.
+- `Projectile`: projectile movement, lifetime, and enemy damage.
+- `EnemyController`: readable professor chase behavior, contact damage, hit flash, and defeat.
+- `RoomManager`: enemy tracking, room clear state, door unlocking, and room-clear feedback.
+- `DoorController`: locked/unlocked visuals, locked-door feedback, room transition, and final exit.
+- `UIManager`: HUD health, objective text, feedback banner, game over panel, and win panel.
+- `AudioManager`: event sound effects and quiet background loop.
+- `CameraController`: follows the player and clamps to the active room.
+
+## Feedback And UI
+
+- Health is always visible during gameplay.
+- Objective text states the current room goal.
+- A short feedback banner confirms room entry, locked doors, room clear, and door unlocks.
+- Player damage and enemy hits use visual flash feedback.
+- Locked doors are red; unlocked doors are green and pulse when opened.
+- End panels clearly explain win/game over and restart.
+
+## Audio
+
+All current audio is self-made placeholder audio generated inside the project:
+
+- Shooting sound
+- Enemy hit sound
+- Enemy defeated sound
+- Player damage sound
+- Door unlock sound
+- Win sound
+- Game over sound
+- Quiet background loop
+
+## How To Test In Unity
+
+1. Open the project folder in Unity 6000.4.7f1.
+2. Open `Assets/DeadlineDescent/Scenes/MainMenu.unity`.
+3. Press Play.
+4. Click Start or press Space/Enter.
+5. Confirm movement, shooting, enemy damage, health loss, door unlocks, room transition, win, game over, and restart.
+6. Confirm the Console has no compile errors or missing references.
+
+## Build Test
+
+Use File > Build Profiles to build a Windows executable, or run:
+
+```powershell
+& "C:\Program Files\Unity\Hub\Editor\6000.4.7f1\Editor\Unity.exe" -projectPath "C:\Users\stefa\Documents\Deadline Decent" -quit -batchmode -nographics -buildWindows64Player "C:\Users\stefa\Documents\Deadline Decent\Build_Windows\DeadlineDescent.exe"
+```
+
+After the build finishes, launch `Build_Windows/DeadlineDescent.exe` and test the same flow outside the editor.
+
+## Exporting
+
+Unity package:
+
+```powershell
+& "C:\Program Files\Unity\Hub\Editor\6000.4.7f1\Editor\Unity.exe" -projectPath "C:\Users\stefa\Documents\Deadline Decent" -quit -batchmode -nographics -executeMethod DeadlineDescent.EditorTools.DeadlineDescentProjectGenerator.ExportFinalPackage
+```
+
+Project zip:
+
+```powershell
+Compress-Archive -Path Assets,Packages,ProjectSettings,.gitignore,.gitattributes -DestinationPath Exports\DeadlineDescent_FinalProject.zip -Force
+```
+
+## Known Limitations
+
+- Art and audio are polished placeholders, not final production assets.
+- Enemy behavior is intentionally simple chase movement for readability and assignment stability.
+- Enemy projectiles, upgrades, procedural generation, inventory, and boss systems are intentionally out of scope.
+- The build is designed for Windows PC.
 
 ## Asset Credits
 
-All sprites, documentation figures, and generated sound effects are self-made placeholder assets generated inside this project for CSE360 coursework. No external asset license is required for the current placeholder content.
+All sprites, documentation figures, and sound effects are self-made placeholders generated inside this project for CSE360 coursework. No external asset license is required for the current content.

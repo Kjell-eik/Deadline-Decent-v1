@@ -8,6 +8,7 @@ namespace DeadlineDescent
         public static AudioManager Instance { get; private set; }
 
         public AudioSource audioSource;
+        public AudioSource musicSource;
         public AudioClip shootClip;
         public AudioClip enemyHitClip;
         public AudioClip playerHitClip;
@@ -15,6 +16,8 @@ namespace DeadlineDescent
         public AudioClip doorUnlockClip;
         public AudioClip winClip;
         public AudioClip gameOverClip;
+        public AudioClip backgroundMusicClip;
+        [Range(0f, 1f)] public float backgroundMusicVolume = 0.12f;
 
         private void Awake()
         {
@@ -22,6 +25,15 @@ namespace DeadlineDescent
             if (audioSource == null)
             {
                 audioSource = GetComponent<AudioSource>();
+            }
+
+            if (musicSource != null && backgroundMusicClip != null)
+            {
+                musicSource.clip = backgroundMusicClip;
+                musicSource.loop = true;
+                musicSource.playOnAwake = false;
+                musicSource.volume = backgroundMusicVolume;
+                musicSource.Play();
             }
         }
 

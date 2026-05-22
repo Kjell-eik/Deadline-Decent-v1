@@ -46,12 +46,34 @@ namespace DeadlineDescent.EditorTools
             Debug.Log("Deadline Descent project generation complete.");
         }
 
+        [MenuItem("Deadline Descent/Export Final Package")]
+        public static void ExportFinalPackage()
+        {
+            const string exportFolder = "Exports";
+            if (!Directory.Exists(exportFolder))
+            {
+                Directory.CreateDirectory(exportFolder);
+            }
+
+            AssetDatabase.ExportPackage(
+                Root,
+                exportFolder + "/DeadlineDescent_Final.unitypackage",
+                ExportPackageOptions.Recurse);
+            Debug.Log("Deadline Descent Unity package exported.");
+        }
+
         private static void EnsureFolders()
         {
             string[] folders =
             {
                 Root,
                 Root + "/Scripts",
+                Root + "/Scripts/Core",
+                Root + "/Scripts/Player",
+                Root + "/Scripts/Combat",
+                Root + "/Scripts/Enemies",
+                Root + "/Scripts/Rooms",
+                Root + "/Scripts/Feedback",
                 Root + "/Editor",
                 SpriteFolder,
                 AudioFolder,
@@ -78,34 +100,49 @@ namespace DeadlineDescent.EditorTools
             SaveSpriteTexture("Player_Student.png", 128, 128, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawCircle(texture, 64, 64, 46, new Color(0.12f, 0.47f, 0.95f, 1f));
-                DrawCircle(texture, 64, 82, 18, new Color(0.98f, 0.82f, 0.42f, 1f));
-                DrawRect(texture, 36, 26, 56, 20, new Color(0.05f, 0.16f, 0.36f, 1f));
-                DrawRect(texture, 88, 48, 16, 34, new Color(0.95f, 0.2f, 0.25f, 1f));
+                DrawCircle(texture, 64, 58, 48, new Color(0.04f, 0.16f, 0.31f, 1f));
+                DrawCircle(texture, 64, 62, 42, new Color(0.08f, 0.43f, 0.92f, 1f));
+                DrawCircle(texture, 64, 86, 18, new Color(0.98f, 0.80f, 0.50f, 1f));
+                DrawRect(texture, 48, 88, 32, 8, new Color(0.12f, 0.07f, 0.04f, 1f));
+                DrawRect(texture, 40, 28, 48, 24, new Color(0.98f, 0.98f, 1f, 1f));
+                DrawRect(texture, 44, 32, 40, 4, new Color(0.15f, 0.35f, 0.85f, 1f));
+                DrawRect(texture, 88, 45, 18, 36, new Color(0.93f, 0.18f, 0.24f, 1f));
+                DrawRect(texture, 94, 51, 6, 24, new Color(1f, 0.95f, 0.55f, 1f));
             });
 
             SaveSpriteTexture("Enemy_Professor.png", 128, 128, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawCircle(texture, 64, 62, 44, new Color(0.58f, 0.12f, 0.18f, 1f));
-                DrawCircle(texture, 64, 84, 18, new Color(0.95f, 0.78f, 0.58f, 1f));
+                DrawCircle(texture, 64, 58, 48, new Color(0.22f, 0.02f, 0.04f, 1f));
+                DrawCircle(texture, 64, 60, 42, new Color(0.70f, 0.08f, 0.13f, 1f));
+                DrawCircle(texture, 64, 86, 18, new Color(0.92f, 0.70f, 0.52f, 1f));
                 DrawRect(texture, 42, 86, 44, 8, Color.white);
-                DrawRect(texture, 36, 28, 56, 16, new Color(0.12f, 0.08f, 0.09f, 1f));
+                DrawRect(texture, 44, 86, 14, 5, new Color(0.05f, 0.05f, 0.05f, 1f));
+                DrawRect(texture, 70, 86, 14, 5, new Color(0.05f, 0.05f, 0.05f, 1f));
+                DrawRect(texture, 34, 24, 60, 18, new Color(0.08f, 0.05f, 0.06f, 1f));
+                DrawRect(texture, 93, 89, 8, 28, new Color(1f, 0.84f, 0.08f, 1f));
+                DrawRect(texture, 93, 80, 8, 6, new Color(1f, 0.84f, 0.08f, 1f));
             });
 
             SaveSpriteTexture("Projectile_Note.png", 64, 32, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawRect(texture, 8, 8, 48, 16, new Color(1f, 0.9f, 0.2f, 1f));
-                DrawRect(texture, 46, 10, 6, 12, new Color(1f, 0.55f, 0.05f, 1f));
+                DrawRect(texture, 6, 6, 48, 20, new Color(0.12f, 0.07f, 0.02f, 1f));
+                DrawRect(texture, 9, 9, 42, 14, new Color(1f, 0.93f, 0.22f, 1f));
+                DrawRect(texture, 47, 11, 9, 10, new Color(1f, 0.55f, 0.05f, 1f));
+                DrawRect(texture, 14, 13, 24, 2, new Color(0.35f, 0.25f, 0.06f, 1f));
+                DrawRect(texture, 14, 18, 20, 2, new Color(0.35f, 0.25f, 0.06f, 1f));
             });
 
             SaveSpriteTexture("Door.png", 128, 160, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawRect(texture, 28, 10, 72, 140, Color.white);
-                DrawRect(texture, 38, 20, 52, 120, new Color(0.8f, 0.8f, 0.82f, 1f));
-                DrawCircle(texture, 78, 78, 5, new Color(0.08f, 0.08f, 0.08f, 1f));
+                DrawRect(texture, 24, 8, 80, 144, new Color(0.12f, 0.09f, 0.07f, 1f));
+                DrawRect(texture, 34, 18, 60, 124, new Color(0.83f, 0.84f, 0.86f, 1f));
+                DrawRect(texture, 44, 32, 40, 34, new Color(0.23f, 0.22f, 0.24f, 1f));
+                DrawRect(texture, 50, 44, 28, 18, new Color(0.98f, 0.82f, 0.12f, 1f));
+                DrawRect(texture, 55, 61, 18, 12, new Color(0.98f, 0.82f, 0.12f, 1f));
+                DrawCircle(texture, 80, 82, 5, new Color(0.05f, 0.05f, 0.05f, 1f));
             });
 
             SaveSpriteTexture("Wall_Block.png", 64, 64, texture =>
@@ -119,18 +156,22 @@ namespace DeadlineDescent.EditorTools
 
             SaveSpriteTexture("Floor_Cafeteria.png", 64, 64, texture =>
             {
-                Clear(texture, new Color(0.62f, 0.69f, 0.57f, 1f));
-                DrawRect(texture, 0, 0, 64, 3, new Color(0.52f, 0.58f, 0.48f, 1f));
-                DrawRect(texture, 0, 31, 64, 2, new Color(0.52f, 0.58f, 0.48f, 1f));
-                DrawRect(texture, 31, 0, 2, 64, new Color(0.52f, 0.58f, 0.48f, 1f));
+                Clear(texture, new Color(0.62f, 0.73f, 0.60f, 1f));
+                DrawRect(texture, 0, 0, 64, 3, new Color(0.49f, 0.60f, 0.48f, 1f));
+                DrawRect(texture, 0, 31, 64, 2, new Color(0.49f, 0.60f, 0.48f, 1f));
+                DrawRect(texture, 31, 0, 2, 64, new Color(0.49f, 0.60f, 0.48f, 1f));
+                DrawRect(texture, 8, 8, 8, 8, new Color(0.70f, 0.80f, 0.66f, 1f));
+                DrawRect(texture, 42, 42, 8, 8, new Color(0.70f, 0.80f, 0.66f, 1f));
             });
 
             SaveSpriteTexture("Floor_Lecture.png", 64, 64, texture =>
             {
-                Clear(texture, new Color(0.54f, 0.61f, 0.76f, 1f));
-                DrawRect(texture, 0, 0, 64, 3, new Color(0.43f, 0.49f, 0.62f, 1f));
-                DrawRect(texture, 0, 31, 64, 2, new Color(0.43f, 0.49f, 0.62f, 1f));
-                DrawRect(texture, 31, 0, 2, 64, new Color(0.43f, 0.49f, 0.62f, 1f));
+                Clear(texture, new Color(0.53f, 0.62f, 0.78f, 1f));
+                DrawRect(texture, 0, 0, 64, 3, new Color(0.41f, 0.49f, 0.65f, 1f));
+                DrawRect(texture, 0, 31, 64, 2, new Color(0.41f, 0.49f, 0.65f, 1f));
+                DrawRect(texture, 31, 0, 2, 64, new Color(0.41f, 0.49f, 0.65f, 1f));
+                DrawRect(texture, 6, 46, 22, 4, new Color(0.62f, 0.70f, 0.85f, 1f));
+                DrawRect(texture, 36, 16, 22, 4, new Color(0.62f, 0.70f, 0.85f, 1f));
             });
 
             SaveSpriteTexture("Table_Desk.png", 96, 64, texture =>
@@ -150,6 +191,7 @@ namespace DeadlineDescent.EditorTools
             WriteToneWav(AudioFolder + "/DoorUnlock.wav", 740f, 0.20f, 0.24f);
             WriteToneWav(AudioFolder + "/Win.wav", 940f, 0.28f, 0.24f);
             WriteToneWav(AudioFolder + "/GameOver.wav", 120f, 0.35f, 0.30f);
+            WriteToneWav(AudioFolder + "/BackgroundLoop.wav", 220f, 4.00f, 0.05f);
             AssetDatabase.Refresh();
         }
 
@@ -236,7 +278,9 @@ namespace DeadlineDescent.EditorTools
             BoxCollider2D doorCollider = doorObject.AddComponent<BoxCollider2D>();
             doorCollider.isTrigger = true;
             doorCollider.size = new Vector2(1.1f, 1.4f);
-            doorObject.AddComponent<DoorController>();
+            DoorController doorController = doorObject.AddComponent<DoorController>();
+            doorController.lockedColor = new Color(0.95f, 0.05f, 0.08f, 1f);
+            doorController.unlockedColor = new Color(0.05f, 0.95f, 0.22f, 1f);
             SavePrefab(doorObject, DoorPrefabPath);
         }
 
@@ -251,9 +295,9 @@ namespace DeadlineDescent.EditorTools
             MenuController controller = controllerObject.AddComponent<MenuController>();
 
             Canvas canvas = CreateCanvas("MenuCanvas");
-            CreateText(canvas.transform, "TitleText", "DEADLINE DESCENT", 48, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.72f), new Vector2(0.5f, 0.72f), new Vector2(760f, 90f), Color.white);
-            CreateText(canvas.transform, "SubtitleText", "Clear student-life rooms before the deadline catches you.", 22, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.61f), new Vector2(0.5f, 0.61f), new Vector2(820f, 60f), new Color(0.83f, 0.9f, 1f, 1f));
-            CreateText(canvas.transform, "ControlsText", "Move: WASD / Arrows    Shoot: Space / Left Mouse    Restart: R", 18, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.25f), new Vector2(900f, 50f), new Color(0.86f, 0.88f, 0.9f, 1f));
+            CreateText(canvas.transform, "TitleText", "DEADLINE DESCENT", 54, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.74f), new Vector2(0.5f, 0.74f), new Vector2(860f, 96f), Color.white);
+            CreateText(canvas.transform, "SubtitleText", "Goal: clear the cafeteria and lecture room before your health reaches 0.", 24, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.62f), new Vector2(0.5f, 0.62f), new Vector2(1000f, 64f), new Color(0.88f, 0.94f, 1f, 1f));
+            CreateText(canvas.transform, "ControlsText", "Move: WASD / Arrow Keys    Shoot: Space / Left Mouse    Doors unlock after all professors are defeated    Restart: R", 18, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.23f), new Vector2(0.5f, 0.23f), new Vector2(1120f, 72f), new Color(0.86f, 0.88f, 0.9f, 1f));
 
             Button startButton = CreateButton(canvas.transform, "StartButton", "Start", new Vector2(0.5f, 0.45f), new Vector2(220f, 58f), new Color(0.16f, 0.55f, 0.36f, 1f));
             UnityEventTools.AddPersistentListener(startButton.onClick, controller.StartGame);
@@ -295,20 +339,22 @@ namespace DeadlineDescent.EditorTools
             gameManager.cameraController = cameraController;
 
             RoomManager cafeteria = CreateRoom(
-                "Room_1_Cafeteria",
+                "Room 1 - Cafeteria",
                 new Vector2(0f, 0f),
                 LoadSprite("Floor_Cafeteria.png"),
-                "Clear the cafeteria",
-                "Enter the unlocked lecture door",
+                "Defeat every professor in the cafeteria",
+                "Room clear - enter the green lecture door",
                 false);
+            cafeteria.roomClearMessage = "Cafeteria clear! The lecture door is unlocked.";
 
             RoomManager lecture = CreateRoom(
-                "Room_2_Lecture",
+                "Room 2 - Lecture Hall",
                 new Vector2(22f, 0f),
                 LoadSprite("Floor_Lecture.png"),
-                "Clear the lecture room",
-                "Enter the final exit",
+                "Defeat every professor in the lecture hall",
+                "Room clear - enter the green final exit",
                 true);
+            lecture.roomClearMessage = "Lecture hall clear! The final exit is unlocked.";
 
             DoorController cafeteriaDoor = CreateDoor("Door_To_Lecture", new Vector2(7.1f, 0f), cafeteria.transform, cafeteria, lecture, false, lecture.playerSpawnPosition);
             DoorController finalDoor = CreateDoor("Final_Exit", new Vector2(29.1f, 0f), lecture.transform, lecture, null, true, Vector2.zero);
@@ -328,9 +374,12 @@ namespace DeadlineDescent.EditorTools
 
             CreateProp("Cafeteria_Table_A", cafeteria.transform, new Vector2(-1.7f, 1.8f), new Vector2(1.4f, 0.8f));
             CreateProp("Cafeteria_Table_B", cafeteria.transform, new Vector2(-2.4f, -2.0f), new Vector2(1.6f, 0.8f));
+            CreateProp("Cafeteria_Table_C", cafeteria.transform, new Vector2(2.2f, 2.2f), new Vector2(1.3f, 0.75f));
             CreateProp("Lecture_Desk_A", lecture.transform, new Vector2(21f, 1.8f), new Vector2(1.5f, 0.75f));
             CreateProp("Lecture_Desk_B", lecture.transform, new Vector2(24.5f, 0f), new Vector2(1.5f, 0.75f));
             CreateProp("Lecture_Desk_C", lecture.transform, new Vector2(20f, -2.0f), new Vector2(1.5f, 0.75f));
+            CreateRoomLabel(cafeteria.transform, "CAFETERIA", new Vector2(0f, 3.7f), new Color(0.10f, 0.25f, 0.12f, 1f));
+            CreateRoomLabel(lecture.transform, "LECTURE HALL", new Vector2(22f, 3.7f), new Color(0.08f, 0.16f, 0.36f, 1f));
 
             cafeteria.doors = new[] { cafeteriaDoor };
             cafeteria.enemies = roomOneEnemies;
@@ -434,14 +483,36 @@ namespace DeadlineDescent.EditorTools
             collider.size = size;
         }
 
+        private static void CreateRoomLabel(Transform parent, string label, Vector2 position, Color color)
+        {
+            GameObject labelObject = new GameObject("Room_Label_" + label.Replace(" ", "_"));
+            labelObject.transform.SetParent(parent);
+            labelObject.transform.position = new Vector3(position.x, position.y, 0f);
+            TextMesh textMesh = labelObject.AddComponent<TextMesh>();
+            textMesh.text = label;
+            textMesh.fontSize = 36;
+            textMesh.characterSize = 0.08f;
+            textMesh.anchor = TextAnchor.MiddleCenter;
+            textMesh.alignment = TextAlignment.Center;
+            textMesh.color = color;
+
+            MeshRenderer renderer = labelObject.GetComponent<MeshRenderer>();
+            renderer.sortingOrder = -2;
+        }
+
         private static AudioManager CreateAudioManager()
         {
             GameObject audioObject = new GameObject("AudioManager");
             AudioSource source = audioObject.AddComponent<AudioSource>();
             source.playOnAwake = false;
             source.volume = 0.55f;
+            AudioSource musicSource = audioObject.AddComponent<AudioSource>();
+            musicSource.playOnAwake = false;
+            musicSource.loop = true;
+            musicSource.volume = 0.12f;
             AudioManager manager = audioObject.AddComponent<AudioManager>();
             manager.audioSource = source;
+            manager.musicSource = musicSource;
             manager.shootClip = LoadAudio("Shoot.wav");
             manager.enemyHitClip = LoadAudio("EnemyHit.wav");
             manager.playerHitClip = LoadAudio("PlayerHit.wav");
@@ -449,21 +520,29 @@ namespace DeadlineDescent.EditorTools
             manager.doorUnlockClip = LoadAudio("DoorUnlock.wav");
             manager.winClip = LoadAudio("Win.wav");
             manager.gameOverClip = LoadAudio("GameOver.wav");
+            manager.backgroundMusicClip = LoadAudio("BackgroundLoop.wav");
+            manager.backgroundMusicVolume = 0.12f;
             return manager;
         }
 
         private static UIManager CreateGameplayUi()
         {
             Canvas canvas = CreateCanvas("GameCanvas");
-            GameObject hud = CreatePanel(canvas.transform, "HUDPanel", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(390f, 104f), new Vector2(205f, -62f), new Color(0f, 0f, 0f, 0.45f));
-            Text health = CreateText(hud.transform, "HealthText", "Health: 3/3", 22, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(340f, 38f), Color.white);
+            GameObject hud = CreatePanel(canvas.transform, "HUDPanel", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(520f, 120f), new Vector2(275f, -72f), new Color(0f, 0f, 0f, 0.58f));
+            Text health = CreateText(hud.transform, "HealthText", "Health: 3 / 3", 24, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(460f, 40f), Color.white);
             health.rectTransform.anchoredPosition = new Vector2(18f, -26f);
-            Text objective = CreateText(hud.transform, "ObjectiveText", "Clear the room", 18, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(350f, 42f), new Color(0.92f, 0.96f, 1f, 1f));
-            objective.rectTransform.anchoredPosition = new Vector2(18f, -68f);
+            Text objective = CreateText(hud.transform, "ObjectiveText", "Objective: Defeat every professor", 19, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(480f, 56f), new Color(0.92f, 0.96f, 1f, 1f));
+            objective.rectTransform.anchoredPosition = new Vector2(18f, -78f);
+
+            GameObject feedbackPanel = CreatePanel(canvas.transform, "FeedbackPanel", new Vector2(0.5f, 1f), new Vector2(0.5f, 1f), new Vector2(720f, 58f), new Vector2(0f, -56f), new Color(0.06f, 0.09f, 0.12f, 0.82f));
+            Text feedback = CreateText(feedbackPanel.transform, "FeedbackText", "Goal: clear both rooms and survive.", 21, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, Vector2.zero, new Color(1f, 0.92f, 0.58f, 1f));
+            feedback.rectTransform.offsetMin = Vector2.zero;
+            feedback.rectTransform.offsetMax = Vector2.zero;
+            feedbackPanel.SetActive(false);
 
             GameObject messagePanel = CreatePanel(canvas.transform, "MessagePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(560f, 280f), Vector2.zero, new Color(0.03f, 0.04f, 0.06f, 0.88f));
             Text title = CreateText(messagePanel.transform, "MessageTitleText", "Game Over", 38, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.76f), new Vector2(0.5f, 0.76f), new Vector2(500f, 60f), Color.white);
-            Text body = CreateText(messagePanel.transform, "MessageBodyText", "Press R to restart", 20, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.52f), new Vector2(0.5f, 0.52f), new Vector2(500f, 90f), new Color(0.88f, 0.92f, 0.96f, 1f));
+            Text body = CreateText(messagePanel.transform, "MessageBodyText", "Press R or click Restart", 20, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.52f), new Vector2(0.5f, 0.52f), new Vector2(500f, 90f), new Color(0.88f, 0.92f, 0.96f, 1f));
             Button restart = CreateButton(messagePanel.transform, "RestartButton", "Restart", new Vector2(0.35f, 0.22f), new Vector2(180f, 48f), new Color(0.16f, 0.55f, 0.36f, 1f));
             Button menu = CreateButton(messagePanel.transform, "MenuButton", "Menu", new Vector2(0.65f, 0.22f), new Vector2(180f, 48f), new Color(0.22f, 0.31f, 0.48f, 1f));
             messagePanel.SetActive(false);
@@ -474,6 +553,8 @@ namespace DeadlineDescent.EditorTools
             ui.messagePanel = messagePanel;
             ui.healthText = health;
             ui.objectiveText = objective;
+            ui.feedbackPanel = feedbackPanel;
+            ui.feedbackText = feedback;
             ui.messageTitleText = title;
             ui.messageBodyText = body;
             ui.restartButton = restart;

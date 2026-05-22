@@ -8,6 +8,7 @@ namespace DeadlineDescent
         public string roomName = "Room";
         public string clearObjective = "Clear the room";
         public string unlockedObjective = "Enter the unlocked door";
+        public string roomClearMessage = "Room clear! Door unlocked.";
         public bool isFinalRoom;
         public Vector2 playerSpawnPosition;
         public Vector2 playerBoundsCenter;
@@ -100,6 +101,7 @@ namespace DeadlineDescent
             }
 
             AudioManager.Instance?.Play(FeedbackCue.DoorUnlock);
+            UIManager.Instance?.ShowFeedback(roomClearMessage);
             GameManager.Instance?.NotifyRoomCleared(this);
         }
     }
