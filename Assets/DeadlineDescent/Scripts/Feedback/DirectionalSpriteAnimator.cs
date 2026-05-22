@@ -17,6 +17,8 @@ namespace DeadlineDescent
         private Vector2 lastPosition;
         private Vector2 facingDirection;
         private string currentState;
+        private PlayerController playerController;
+        private EnemyController enemyController;
 
         private void Awake()
         {
@@ -24,6 +26,9 @@ namespace DeadlineDescent
             {
                 animator = GetComponentInChildren<Animator>();
             }
+
+            playerController = GetComponent<PlayerController>();
+            enemyController = GetComponent<EnemyController>();
 
             if (animator != null)
             {
@@ -59,18 +64,38 @@ namespace DeadlineDescent
 
             Vector2 currentPosition = transform.position;
             float deltaTime = Mathf.Max(Time.deltaTime, 0.0001f);
-            Vector2 velocity = (currentPosition - lastPosition) / deltaTime;
+            Vector2 movementDirection = GetMovementDirection(currentPosition, deltaTime);
             lastPosition = currentPosition;
 
             bool isMoving = GameManager.IsPlaying &&
-                            velocity.sqrMagnitude > movementSpeedThreshold * movementSpeedThreshold;
+                            movementDirection.sqrMagnitude > movementSpeedThreshold * movementSpeedThreshold;
 
             if (isMoving)
             {
-                facingDirection = Cardinal(velocity);
+                facingDirection = Cardinal(movementDirection);
             }
 
             PlayState(isMoving);
+        }
+
+        private Vector2 GetMovementDirection(Vector2 currentPosition, float deltaTime)
+        {
+            if (playerController != null)
+            {
+                if (playerController.IsMoving)
+                {
+                    return playerController.MoveInput;
+                }
+
+                return Vector2.zero;
+            }
+
+            if (enemyController != null)
+            {
+                return enemyController.IsMoving ? enemyController.MoveDirection : Vector2.zero;
+            }
+
+            return (currentPosition - lastPosition) / deltaTime;
         }
 
         private void PlayState(bool isMoving)

@@ -139,7 +139,7 @@ namespace DeadlineDescent.EditorTools
 
         private static RoomManager FindRoom(string namePart)
         {
-            return UnityEngine.Object.FindObjectsByType<RoomManager>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            return UnityEngine.Object.FindObjectsByType<RoomManager>(FindObjectsInactive.Include)
                 .FirstOrDefault(room => room.roomName.Contains(namePart, StringComparison.OrdinalIgnoreCase)
                     || room.name.Contains(namePart, StringComparison.OrdinalIgnoreCase));
         }
@@ -367,7 +367,7 @@ namespace DeadlineDescent.EditorTools
 
         private static DoorController FindDoor(string name)
         {
-            return UnityEngine.Object.FindObjectsByType<DoorController>(FindObjectsInactive.Include, FindObjectsSortMode.None)
+            return UnityEngine.Object.FindObjectsByType<DoorController>(FindObjectsInactive.Include)
                 .FirstOrDefault(door => door.name.Equals(name, StringComparison.OrdinalIgnoreCase));
         }
 
@@ -559,7 +559,7 @@ namespace DeadlineDescent.EditorTools
             SetPrefabDirectionalSpeed(playerPrefab);
             SetPrefabDirectionalSpeed(enemyPrefab);
 
-            foreach (DirectionalSpriteAnimator animator in UnityEngine.Object.FindObjectsByType<DirectionalSpriteAnimator>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            foreach (DirectionalSpriteAnimator animator in UnityEngine.Object.FindObjectsByType<DirectionalSpriteAnimator>(FindObjectsInactive.Include))
             {
                 animator.animationPlaybackSpeed = 1f;
                 EditorUtility.SetDirty(animator);

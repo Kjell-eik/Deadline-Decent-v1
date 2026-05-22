@@ -14,6 +14,8 @@ namespace DeadlineDescent
         public SpriteRenderer spriteRenderer;
 
         public bool IsAlive => currentHealth > 0;
+        public Vector2 MoveDirection { get; private set; } = Vector2.down;
+        public bool IsMoving => IsAlive && MoveDirection.sqrMagnitude > 0.01f;
 
         private int currentHealth;
         private Rigidbody2D rb;
@@ -45,10 +47,12 @@ namespace DeadlineDescent
         {
             if (!GameManager.IsPlaying || !IsAlive || target == null)
             {
+                MoveDirection = Vector2.zero;
                 return;
             }
 
             Vector2 direction = ((Vector2)target.position - rb.position).normalized;
+            MoveDirection = direction;
             rb.MovePosition(rb.position + direction * speed * Time.fixedDeltaTime);
         }
 

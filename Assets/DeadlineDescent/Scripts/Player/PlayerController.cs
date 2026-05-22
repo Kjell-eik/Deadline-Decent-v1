@@ -10,6 +10,8 @@ namespace DeadlineDescent
         public float speed = 5f;
         public SpriteRenderer spriteRenderer;
         public Vector2 FacingDirection { get; private set; } = Vector2.right;
+        public Vector2 MoveInput => moveInput;
+        public bool IsMoving => moveInput.sqrMagnitude > 0.01f;
 
         private Rigidbody2D rb;
         private Vector2 moveInput;

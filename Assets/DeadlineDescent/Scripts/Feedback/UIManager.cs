@@ -11,6 +11,11 @@ namespace DeadlineDescent
         public GameObject hudPanel;
         public GameObject messagePanel;
         public Text healthText;
+        public Image[] heartImages;
+        public Sprite fullHeartSprite;
+        public Sprite emptyHeartSprite;
+        public Color fullHeartColor = Color.white;
+        public Color emptyHeartColor = new Color(1f, 1f, 1f, 0.35f);
         public Text objectiveText;
         public GameObject feedbackPanel;
         public Text feedbackText;
@@ -82,20 +87,46 @@ namespace DeadlineDescent
 
         public void SetHealth(int current, int max)
         {
-            if (healthText == null)
+            current = Mathf.Clamp(current, 0, max);
+            if (healthText != null)
+            {
+                healthText.text = $"Health: {current} / {max}";
+            }
+
+            if ((heartImages == null || heartImages.Length == 0) && hudPanel != null)
+            {
+                Transform heartsRoot = hudPanel.transform.Find("HealthHearts");
+                if (heartsRoot != null)
+                {
+                    heartImages = heartsRoot.GetComponentsInChildren<Image>(true);
+                }
+            }
+
+            if (heartImages == null)
             {
                 return;
             }
 
-            current = Mathf.Clamp(current, 0, max);
-            healthText.text = $"Health: {current} / {max}";
+            for (int i = 0; i < heartImages.Length; i++)
+            {
+                Image heart = heartImages[i];
+                if (heart == null)
+                {
+                    continue;
+                }
+
+                bool full = i < current;
+                heart.enabled = i < max;
+                heart.sprite = full ? fullHeartSprite : emptyHeartSprite;
+                heart.color = full ? fullHeartColor : emptyHeartColor;
+            }
         }
 
         public void SetObjective(string objective)
         {
             if (objectiveText != null)
             {
-                objectiveText.text = $"Objective: {objective}";
+                objectiveText.text = $"Goal: {objective}";
             }
         }
 

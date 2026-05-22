@@ -44,7 +44,7 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 
 ## Feedback And UI
 
-- Health is always visible during gameplay.
+- Health is always visible during gameplay as text plus three pixel heart icons.
 - Objective text states the current room goal.
 - A short feedback banner confirms room entry, locked doors, room clear, and door unlocks.
 - Player damage and enemy hits use visual flash feedback.
