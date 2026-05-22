@@ -100,49 +100,57 @@ namespace DeadlineDescent.EditorTools
             SaveSpriteTexture("Player_Student.png", 128, 128, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawCircle(texture, 64, 58, 48, new Color(0.04f, 0.16f, 0.31f, 1f));
-                DrawCircle(texture, 64, 62, 42, new Color(0.08f, 0.43f, 0.92f, 1f));
-                DrawCircle(texture, 64, 86, 18, new Color(0.98f, 0.80f, 0.50f, 1f));
-                DrawRect(texture, 48, 88, 32, 8, new Color(0.12f, 0.07f, 0.04f, 1f));
-                DrawRect(texture, 40, 28, 48, 24, new Color(0.98f, 0.98f, 1f, 1f));
-                DrawRect(texture, 44, 32, 40, 4, new Color(0.15f, 0.35f, 0.85f, 1f));
-                DrawRect(texture, 88, 45, 18, 36, new Color(0.93f, 0.18f, 0.24f, 1f));
-                DrawRect(texture, 94, 51, 6, 24, new Color(1f, 0.95f, 0.55f, 1f));
+                DrawRect(texture, 42, 28, 44, 44, new Color(0.10f, 0.22f, 0.48f, 1f));
+                DrawRect(texture, 36, 42, 56, 26, new Color(0.12f, 0.34f, 0.72f, 1f));
+                DrawRect(texture, 48, 68, 34, 26, new Color(0.92f, 0.62f, 0.48f, 1f));
+                DrawRect(texture, 42, 88, 46, 20, new Color(0.88f, 0.66f, 0.22f, 1f));
+                DrawRect(texture, 32, 96, 66, 14, new Color(0.62f, 0.42f, 0.12f, 1f));
+                DrawRect(texture, 72, 76, 8, 8, new Color(0.62f, 0.95f, 0.98f, 1f));
+                DrawRect(texture, 38, 20, 14, 22, new Color(0.88f, 0.55f, 0.40f, 1f));
+                DrawRect(texture, 76, 20, 14, 22, new Color(0.88f, 0.55f, 0.40f, 1f));
+                DrawRect(texture, 34, 12, 20, 10, new Color(0.12f, 0.09f, 0.08f, 1f));
+                DrawRect(texture, 74, 12, 20, 10, new Color(0.12f, 0.09f, 0.08f, 1f));
+                DrawRect(texture, 38, 48, 12, 22, new Color(0.92f, 0.62f, 0.48f, 1f));
+                DrawRect(texture, 78, 48, 12, 22, new Color(0.92f, 0.62f, 0.48f, 1f));
             });
 
             SaveSpriteTexture("Enemy_Professor.png", 128, 128, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawCircle(texture, 64, 58, 48, new Color(0.22f, 0.02f, 0.04f, 1f));
-                DrawCircle(texture, 64, 60, 42, new Color(0.70f, 0.08f, 0.13f, 1f));
-                DrawCircle(texture, 64, 86, 18, new Color(0.92f, 0.70f, 0.52f, 1f));
-                DrawRect(texture, 42, 86, 44, 8, Color.white);
-                DrawRect(texture, 44, 86, 14, 5, new Color(0.05f, 0.05f, 0.05f, 1f));
-                DrawRect(texture, 70, 86, 14, 5, new Color(0.05f, 0.05f, 0.05f, 1f));
-                DrawRect(texture, 34, 24, 60, 18, new Color(0.08f, 0.05f, 0.06f, 1f));
-                DrawRect(texture, 93, 89, 8, 28, new Color(1f, 0.84f, 0.08f, 1f));
-                DrawRect(texture, 93, 80, 8, 6, new Color(1f, 0.84f, 0.08f, 1f));
+                DrawRect(texture, 34, 26, 60, 56, new Color(0.18f, 0.06f, 0.25f, 1f));
+                DrawRect(texture, 42, 42, 44, 34, new Color(0.36f, 0.10f, 0.48f, 1f));
+                DrawRect(texture, 48, 72, 32, 24, new Color(0.75f, 0.50f, 0.44f, 1f));
+                DrawRect(texture, 26, 96, 76, 10, new Color(0.09f, 0.04f, 0.13f, 1f));
+                DrawRect(texture, 44, 106, 42, 10, new Color(0.12f, 0.05f, 0.17f, 1f));
+                DrawRect(texture, 50, 116, 30, 8, new Color(0.16f, 0.07f, 0.21f, 1f));
+                DrawRect(texture, 70, 80, 8, 8, new Color(0.56f, 0.95f, 0.90f, 1f));
+                DrawRect(texture, 36, 18, 18, 14, new Color(0.12f, 0.04f, 0.18f, 1f));
+                DrawRect(texture, 76, 18, 18, 14, new Color(0.12f, 0.04f, 0.18f, 1f));
+                DrawRect(texture, 92, 48, 8, 54, new Color(0.55f, 0.35f, 0.14f, 1f));
+                DrawRect(texture, 86, 96, 20, 8, new Color(0.95f, 0.78f, 0.18f, 1f));
+                DrawRect(texture, 50, 38, 28, 6, new Color(0.95f, 0.78f, 0.18f, 1f));
             });
 
             SaveSpriteTexture("Projectile_Note.png", 64, 32, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawRect(texture, 6, 6, 48, 20, new Color(0.12f, 0.07f, 0.02f, 1f));
-                DrawRect(texture, 9, 9, 42, 14, new Color(1f, 0.93f, 0.22f, 1f));
-                DrawRect(texture, 47, 11, 9, 10, new Color(1f, 0.55f, 0.05f, 1f));
-                DrawRect(texture, 14, 13, 24, 2, new Color(0.35f, 0.25f, 0.06f, 1f));
-                DrawRect(texture, 14, 18, 20, 2, new Color(0.35f, 0.25f, 0.06f, 1f));
+                DrawRect(texture, 5, 8, 44, 16, new Color(0.10f, 0.07f, 0.02f, 1f));
+                DrawRect(texture, 9, 10, 36, 12, new Color(1f, 0.92f, 0.18f, 1f));
+                DrawRect(texture, 45, 12, 12, 8, new Color(1f, 0.55f, 0.02f, 1f));
+                DrawRect(texture, 13, 13, 22, 2, new Color(0.38f, 0.25f, 0.04f, 1f));
+                DrawRect(texture, 13, 18, 18, 2, new Color(0.38f, 0.25f, 0.04f, 1f));
             });
 
             SaveSpriteTexture("Door.png", 128, 160, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawRect(texture, 24, 8, 80, 144, new Color(0.12f, 0.09f, 0.07f, 1f));
-                DrawRect(texture, 34, 18, 60, 124, new Color(0.83f, 0.84f, 0.86f, 1f));
-                DrawRect(texture, 44, 32, 40, 34, new Color(0.23f, 0.22f, 0.24f, 1f));
-                DrawRect(texture, 50, 44, 28, 18, new Color(0.98f, 0.82f, 0.12f, 1f));
-                DrawRect(texture, 55, 61, 18, 12, new Color(0.98f, 0.82f, 0.12f, 1f));
-                DrawCircle(texture, 80, 82, 5, new Color(0.05f, 0.05f, 0.05f, 1f));
+                DrawRect(texture, 20, 8, 88, 144, new Color(0.10f, 0.08f, 0.06f, 1f));
+                DrawRect(texture, 32, 20, 64, 120, new Color(0.72f, 0.60f, 0.38f, 1f));
+                DrawRect(texture, 42, 34, 44, 34, new Color(0.20f, 0.16f, 0.12f, 1f));
+                DrawRect(texture, 48, 44, 32, 16, new Color(0.95f, 0.78f, 0.12f, 1f));
+                DrawRect(texture, 54, 60, 20, 12, new Color(0.95f, 0.78f, 0.12f, 1f));
+                DrawRect(texture, 78, 80, 8, 8, new Color(0.04f, 0.04f, 0.04f, 1f));
+                DrawRect(texture, 26, 142, 76, 8, new Color(0.18f, 0.12f, 0.08f, 1f));
             });
 
             SaveSpriteTexture("Wall_Block.png", 64, 64, texture =>
@@ -237,9 +245,18 @@ namespace DeadlineDescent.EditorTools
 
             GameObject playerObject = new GameObject("StudentPlayer");
             playerObject.tag = "Player";
-            SpriteRenderer playerRenderer = playerObject.AddComponent<SpriteRenderer>();
+            GameObject playerVisual = new GameObject("PixelVisual");
+            playerVisual.transform.SetParent(playerObject.transform);
+            playerVisual.transform.localPosition = Vector3.zero;
+            SpriteRenderer playerRenderer = playerVisual.AddComponent<SpriteRenderer>();
             playerRenderer.sprite = playerSprite;
             playerRenderer.sortingOrder = 5;
+            SimplePixelBobAnimator playerAnimator = playerObject.AddComponent<SimplePixelBobAnimator>();
+            playerAnimator.visualRoot = playerVisual.transform;
+            playerAnimator.idleBobAmount = 0.018f;
+            playerAnimator.walkBobAmount = 0.052f;
+            playerAnimator.idleFrequency = 2.6f;
+            playerAnimator.walkFrequency = 8.5f;
             Rigidbody2D playerBody = playerObject.AddComponent<Rigidbody2D>();
             playerBody.gravityScale = 0f;
             playerBody.freezeRotation = true;
@@ -248,6 +265,7 @@ namespace DeadlineDescent.EditorTools
             playerCollider.radius = 0.38f;
             PlayerController playerController = playerObject.AddComponent<PlayerController>();
             playerController.speed = 5f;
+            playerController.spriteRenderer = playerRenderer;
             PlayerShooting shooting = playerObject.AddComponent<PlayerShooting>();
             shooting.projectilePrefab = projectilePrefab;
             shooting.playerController = playerController;
@@ -258,9 +276,19 @@ namespace DeadlineDescent.EditorTools
             SavePrefab(playerObject, PlayerPrefabPath);
 
             GameObject enemyObject = new GameObject("ProfessorEnemy");
-            SpriteRenderer enemyRenderer = enemyObject.AddComponent<SpriteRenderer>();
+            GameObject enemyVisual = new GameObject("PixelVisual");
+            enemyVisual.transform.SetParent(enemyObject.transform);
+            enemyVisual.transform.localPosition = Vector3.zero;
+            SpriteRenderer enemyRenderer = enemyVisual.AddComponent<SpriteRenderer>();
             enemyRenderer.sprite = enemySprite;
             enemyRenderer.sortingOrder = 4;
+            SimplePixelBobAnimator enemyAnimator = enemyObject.AddComponent<SimplePixelBobAnimator>();
+            enemyAnimator.visualRoot = enemyVisual.transform;
+            enemyAnimator.alwaysFloat = true;
+            enemyAnimator.idleBobAmount = 0.035f;
+            enemyAnimator.walkBobAmount = 0.045f;
+            enemyAnimator.idleFrequency = 3f;
+            enemyAnimator.walkFrequency = 4f;
             Rigidbody2D enemyBody = enemyObject.AddComponent<Rigidbody2D>();
             enemyBody.gravityScale = 0f;
             enemyBody.freezeRotation = true;
@@ -268,7 +296,8 @@ namespace DeadlineDescent.EditorTools
             enemyCollider.radius = 0.40f;
             EnemyController enemy = enemyObject.AddComponent<EnemyController>();
             enemy.maxHealth = 2;
-            enemy.speed = 2.2f;
+            enemy.speed = 2f;
+            enemy.spriteRenderer = enemyRenderer;
             SavePrefab(enemyObject, EnemyPrefabPath);
 
             GameObject doorObject = new GameObject("Door");
@@ -361,15 +390,15 @@ namespace DeadlineDescent.EditorTools
 
             EnemyController[] roomOneEnemies =
             {
-                CreateEnemy(enemyPrefab, cafeteria.transform, "Professor_Cafeteria_A", new Vector2(2.0f, 1.4f), 2.2f),
-                CreateEnemy(enemyPrefab, cafeteria.transform, "Professor_Cafeteria_B", new Vector2(2.5f, -1.5f), 2.2f)
+                CreateEnemy(enemyPrefab, cafeteria.transform, "Professor_Cafeteria_A", new Vector2(2.0f, 1.4f), 2.0f),
+                CreateEnemy(enemyPrefab, cafeteria.transform, "Professor_Cafeteria_B", new Vector2(2.5f, -1.5f), 2.0f)
             };
 
             EnemyController[] roomTwoEnemies =
             {
-                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_A", new Vector2(22f, 2.1f), 2.8f),
-                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_B", new Vector2(25f, -1.8f), 2.8f),
-                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_C", new Vector2(19f, -1.4f), 2.8f)
+                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_A", new Vector2(22f, 2.1f), 2.35f),
+                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_B", new Vector2(25f, -1.8f), 2.35f),
+                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_C", new Vector2(19f, -1.4f), 2.35f)
             };
 
             CreateProp("Cafeteria_Table_A", cafeteria.transform, new Vector2(-1.7f, 1.8f), new Vector2(1.4f, 0.8f));
@@ -479,8 +508,6 @@ namespace DeadlineDescent.EditorTools
             renderer.drawMode = SpriteDrawMode.Sliced;
             renderer.size = size;
             renderer.sortingOrder = 2;
-            BoxCollider2D collider = prop.AddComponent<BoxCollider2D>();
-            collider.size = size;
         }
 
         private static void CreateRoomLabel(Transform parent, string label, Vector2 position, Color color)

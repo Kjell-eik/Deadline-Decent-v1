@@ -51,6 +51,7 @@ namespace DeadlineDescent
 
             if (locked)
             {
+                Debug.Log("Locked door touched before room clear.");
                 UIManager.Instance?.SetObjective("Defeat the professors before leaving");
                 UIManager.Instance?.ShowFeedback("Door locked: clear the room first.");
                 return;
@@ -58,12 +59,14 @@ namespace DeadlineDescent
 
             if (finalExit)
             {
+                Debug.Log("Final exit entered.");
                 GameManager.Instance?.TriggerWin();
                 return;
             }
 
             if (targetRoom != null)
             {
+                Debug.Log($"Door entered. Moving to {targetRoom.roomName}.");
                 Vector2 spawn = targetSpawnPosition == Vector2.zero
                     ? targetRoom.playerSpawnPosition
                     : targetSpawnPosition;

@@ -38,6 +38,7 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 - `UIManager`: HUD health, objective text, feedback banner, game over panel, and win panel.
 - `AudioManager`: event sound effects and quiet background loop.
 - `CameraController`: follows the player and clamps to the active room.
+- `SimplePixelBobAnimator`: tiny idle/walk or floating motion for readable pixel characters.
 
 ## Feedback And UI
 
@@ -45,6 +46,7 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 - Objective text states the current room goal.
 - A short feedback banner confirms room entry, locked doors, room clear, and door unlocks.
 - Player damage and enemy hits use visual flash feedback.
+- Player and professor visuals use simple pixel/chibi bob animation, not a complex Animator system.
 - Locked doors are red; unlocked doors are green and pulse when opened.
 - End panels clearly explain win/game over and restart.
 
@@ -98,6 +100,7 @@ Compress-Archive -Path Assets,Packages,ProjectSettings,.gitignore,.gitattributes
 
 - Art and audio are polished placeholders, not final production assets.
 - Enemy behavior is intentionally simple chase movement for readability and assignment stability.
+- Room tables/desks are visual props so the simple chase enemies do not get stuck on classroom furniture.
 - Enemy projectiles, upgrades, procedural generation, inventory, and boss systems are intentionally out of scope.
 - The build is designed for Windows PC.
 

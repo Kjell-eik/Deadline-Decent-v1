@@ -21,6 +21,7 @@ namespace DeadlineDescent
 
         public void StartGame()
         {
+            Debug.Log("Main menu start selected.");
             SceneManager.LoadScene("GameScene");
         }
 

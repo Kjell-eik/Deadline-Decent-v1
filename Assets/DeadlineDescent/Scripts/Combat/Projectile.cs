@@ -54,6 +54,7 @@ namespace DeadlineDescent
                 IDamageable damageable = other.GetComponentInParent<IDamageable>();
                 if (damageable != null && damageable.IsAlive)
                 {
+                    Debug.Log($"Player projectile hit {other.name}.");
                     damageable.TakeDamage(damage, direction);
                     Destroy(gameObject);
                     return;

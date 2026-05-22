@@ -48,6 +48,8 @@ namespace DeadlineDescent
             {
                 EnterRoom(startingRoom, startingRoom.playerSpawnPosition);
             }
+
+            Debug.Log("Deadline Descent gameplay started.");
         }
 
         private void Update()
@@ -84,6 +86,7 @@ namespace DeadlineDescent
 
             uiManager?.SetObjective(room.CurrentObjective);
             uiManager?.ShowFeedback($"{room.roomName}: {room.CurrentObjective}");
+            Debug.Log($"Objective updated: {room.CurrentObjective}");
         }
 
         public void NotifyRoomCleared(RoomManager room)
@@ -104,6 +107,7 @@ namespace DeadlineDescent
             }
 
             currentHealth = Mathf.Max(0, currentHealth - Mathf.Max(1, amount));
+            Debug.Log($"Player damaged by {amount}. Health now {currentHealth}/{maxHealth}.");
             uiManager?.SetHealth(currentHealth, maxHealth);
             audioManager?.Play(FeedbackCue.PlayerHit);
             player?.PlayDamageFeedback();
@@ -122,6 +126,7 @@ namespace DeadlineDescent
             }
 
             CurrentState = GameState.Win;
+            Debug.Log("Win state reached.");
             audioManager?.Play(FeedbackCue.Win);
             uiManager?.ShowStateMessage("Deadline Survived", "You cleared the final room.\nPress R or click Restart to play again.");
         }
@@ -134,6 +139,7 @@ namespace DeadlineDescent
             }
 
             CurrentState = GameState.GameOver;
+            Debug.Log("Game over state reached.");
             audioManager?.Play(FeedbackCue.GameOver);
             uiManager?.ShowStateMessage("Game Over", "Health reached 0.\nPress R or click Restart to try again.");
         }
@@ -141,12 +147,14 @@ namespace DeadlineDescent
         public void RestartGame()
         {
             Time.timeScale = 1f;
+            Debug.Log("Restarting GameScene.");
             SceneManager.LoadScene("GameScene");
         }
 
         public void ReturnToMenu()
         {
             Time.timeScale = 1f;
+            Debug.Log("Returning to MainMenu.");
             SceneManager.LoadScene("MainMenu");
         }
     }

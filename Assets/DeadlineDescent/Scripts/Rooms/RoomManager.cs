@@ -38,6 +38,7 @@ namespace DeadlineDescent
         public void ActivateRoom()
         {
             gameObject.SetActive(true);
+            Debug.Log($"Entered {roomName}.");
 
             if (cleared)
             {
@@ -100,6 +101,7 @@ namespace DeadlineDescent
                 door?.SetLocked(false);
             }
 
+            Debug.Log($"{roomName} cleared. Doors unlocked.");
             AudioManager.Instance?.Play(FeedbackCue.DoorUnlock);
             UIManager.Instance?.ShowFeedback(roomClearMessage);
             GameManager.Instance?.NotifyRoomCleared(this);

@@ -4,20 +4,19 @@ using UnityEngine;
 namespace DeadlineDescent
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    [RequireComponent(typeof(SpriteRenderer))]
     public class EnemyController : MonoBehaviour, IDamageable
     {
         public int maxHealth = 2;
-        public float speed = 2.2f;
+        public float speed = 2f;
         public int contactDamage = 1;
         public float contactDamageCooldown = 1f;
         public RoomManager roomManager;
+        public SpriteRenderer spriteRenderer;
 
         public bool IsAlive => currentHealth > 0;
 
         private int currentHealth;
         private Rigidbody2D rb;
-        private SpriteRenderer spriteRenderer;
         private Transform target;
         private float nextContactDamageTime;
         private Coroutine flashRoutine;
@@ -25,7 +24,11 @@ namespace DeadlineDescent
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            }
+
             currentHealth = maxHealth;
         }
 
@@ -57,6 +60,7 @@ namespace DeadlineDescent
             }
 
             currentHealth -= Mathf.Max(1, amount);
+            Debug.Log($"{name} took {amount} damage. Health now {Mathf.Max(0, currentHealth)}.");
             AudioManager.Instance?.Play(FeedbackCue.EnemyHit);
 
             if (currentHealth <= 0)
@@ -91,6 +95,7 @@ namespace DeadlineDescent
 
         private void Defeat()
         {
+            Debug.Log($"{name} defeated.");
             AudioManager.Instance?.Play(FeedbackCue.EnemyDefeated);
             roomManager?.NotifyEnemyDefeated(this);
             Destroy(gameObject);
@@ -98,6 +103,11 @@ namespace DeadlineDescent
 
         private IEnumerator FlashHit()
         {
+            if (spriteRenderer == null)
+            {
+                yield break;
+            }
+
             Color originalColor = spriteRenderer.color;
             spriteRenderer.color = Color.white;
             yield return new WaitForSeconds(0.08f);

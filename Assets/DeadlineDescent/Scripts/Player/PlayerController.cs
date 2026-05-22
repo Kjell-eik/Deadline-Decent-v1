@@ -5,14 +5,13 @@ using UnityEngine.InputSystem;
 namespace DeadlineDescent
 {
     [RequireComponent(typeof(Rigidbody2D))]
-    [RequireComponent(typeof(SpriteRenderer))]
     public class PlayerController : MonoBehaviour
     {
         public float speed = 5f;
+        public SpriteRenderer spriteRenderer;
         public Vector2 FacingDirection { get; private set; } = Vector2.right;
 
         private Rigidbody2D rb;
-        private SpriteRenderer spriteRenderer;
         private Vector2 moveInput;
         private Rect moveBounds = new Rect(-7f, -4f, 14f, 8f);
         private Coroutine flashRoutine;
@@ -20,7 +19,10 @@ namespace DeadlineDescent
         private void Awake()
         {
             rb = GetComponent<Rigidbody2D>();
-            spriteRenderer = GetComponent<SpriteRenderer>();
+            if (spriteRenderer == null)
+            {
+                spriteRenderer = GetComponentInChildren<SpriteRenderer>();
+            }
         }
 
         private void Update()
@@ -91,6 +93,11 @@ namespace DeadlineDescent
 
         private IEnumerator FlashDamage()
         {
+            if (spriteRenderer == null)
+            {
+                yield break;
+            }
+
             Color originalColor = spriteRenderer.color;
             spriteRenderer.color = new Color(1f, 0.35f, 0.35f, 1f);
             yield return new WaitForSeconds(0.12f);

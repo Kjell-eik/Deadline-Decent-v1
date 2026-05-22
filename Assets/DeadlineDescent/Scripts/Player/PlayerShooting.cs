@@ -64,6 +64,7 @@ namespace DeadlineDescent
             Projectile projectile = Instantiate(projectilePrefab, spawnPosition, Quaternion.identity);
             projectile.Initialize(direction, ProjectileTeam.Player);
             nextFireTime = Time.time + fireCooldown;
+            Debug.Log("Player fired a projectile.");
             AudioManager.Instance?.Play(FeedbackCue.Shoot);
         }
     }
