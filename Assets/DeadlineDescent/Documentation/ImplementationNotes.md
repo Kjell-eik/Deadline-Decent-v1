@@ -50,6 +50,14 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 - Locked doors are red; unlocked doors are green and pulse when opened.
 - End panels clearly explain win/game over and restart.
 
+## Room Structure And Colliders
+
+- Each room uses a tiled floor sprite, a continuous wall border, and a small number of cover props.
+- `Wall_North`, `Wall_South`, `Wall_West`, `Wall_East`, and the four corner wall pieces in each room have solid `BoxCollider2D` components.
+- Cafeteria tables and lecture desks are intentional cover props with solid `BoxCollider2D` components.
+- Projectiles are trigger colliders, but they destroy themselves when touching a non-trigger wall or cover prop.
+- Doors use trigger `BoxCollider2D` components so the player can interact with them after the room is cleared.
+
 ## Audio
 
 All current audio is self-made placeholder audio generated inside the project:
@@ -100,7 +108,7 @@ Compress-Archive -Path Assets,Packages,ProjectSettings,.gitignore,.gitattributes
 
 - Art and audio are polished placeholders, not final production assets.
 - Enemy behavior is intentionally simple chase movement for readability and assignment stability.
-- Room tables/desks are visual props so the simple chase enemies do not get stuck on classroom furniture.
+- Room tables/desks are solid cover, with low obstacle density so simple chase enemies can still reach the player.
 - Enemy projectiles, upgrades, procedural generation, inventory, and boss systems are intentionally out of scope.
 - The build is designed for Windows PC.
 

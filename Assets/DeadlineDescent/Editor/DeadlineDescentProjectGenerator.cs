@@ -155,38 +155,57 @@ namespace DeadlineDescent.EditorTools
 
             SaveSpriteTexture("Wall_Block.png", 64, 64, texture =>
             {
-                Clear(texture, new Color(0.32f, 0.34f, 0.37f, 1f));
-                DrawRect(texture, 0, 30, 64, 4, new Color(0.18f, 0.19f, 0.21f, 1f));
-                DrawRect(texture, 30, 0, 4, 32, new Color(0.18f, 0.19f, 0.21f, 1f));
-                DrawRect(texture, 12, 34, 4, 30, new Color(0.18f, 0.19f, 0.21f, 1f));
-                DrawRect(texture, 46, 34, 4, 30, new Color(0.18f, 0.19f, 0.21f, 1f));
+                Clear(texture, new Color(0.26f, 0.28f, 0.31f, 1f));
+                DrawRect(texture, 0, 0, 64, 4, new Color(0.13f, 0.14f, 0.16f, 1f));
+                DrawRect(texture, 0, 30, 64, 4, new Color(0.15f, 0.16f, 0.18f, 1f));
+                DrawRect(texture, 0, 60, 64, 4, new Color(0.13f, 0.14f, 0.16f, 1f));
+                DrawRect(texture, 30, 0, 4, 30, new Color(0.15f, 0.16f, 0.18f, 1f));
+                DrawRect(texture, 12, 34, 4, 30, new Color(0.15f, 0.16f, 0.18f, 1f));
+                DrawRect(texture, 46, 34, 4, 30, new Color(0.15f, 0.16f, 0.18f, 1f));
+                DrawRect(texture, 4, 4, 24, 22, new Color(0.31f, 0.33f, 0.36f, 1f));
+                DrawRect(texture, 36, 36, 22, 20, new Color(0.31f, 0.33f, 0.36f, 1f));
             });
 
             SaveSpriteTexture("Floor_Cafeteria.png", 64, 64, texture =>
             {
-                Clear(texture, new Color(0.62f, 0.73f, 0.60f, 1f));
-                DrawRect(texture, 0, 0, 64, 3, new Color(0.49f, 0.60f, 0.48f, 1f));
-                DrawRect(texture, 0, 31, 64, 2, new Color(0.49f, 0.60f, 0.48f, 1f));
-                DrawRect(texture, 31, 0, 2, 64, new Color(0.49f, 0.60f, 0.48f, 1f));
-                DrawRect(texture, 8, 8, 8, 8, new Color(0.70f, 0.80f, 0.66f, 1f));
-                DrawRect(texture, 42, 42, 8, 8, new Color(0.70f, 0.80f, 0.66f, 1f));
+                Clear(texture, new Color(0.61f, 0.72f, 0.58f, 1f));
+                Color grout = new Color(0.46f, 0.56f, 0.45f, 1f);
+                DrawRect(texture, 0, 0, 64, 2, grout);
+                DrawRect(texture, 0, 31, 64, 2, grout);
+                DrawRect(texture, 0, 62, 64, 2, grout);
+                DrawRect(texture, 0, 0, 2, 64, grout);
+                DrawRect(texture, 31, 0, 2, 64, grout);
+                DrawRect(texture, 62, 0, 2, 64, grout);
+                DrawRect(texture, 8, 8, 8, 8, new Color(0.69f, 0.79f, 0.64f, 1f));
+                DrawRect(texture, 40, 42, 10, 10, new Color(0.54f, 0.66f, 0.52f, 1f));
+                DrawRect(texture, 12, 44, 14, 4, new Color(0.86f, 0.78f, 0.42f, 1f));
             });
 
             SaveSpriteTexture("Floor_Lecture.png", 64, 64, texture =>
             {
-                Clear(texture, new Color(0.53f, 0.62f, 0.78f, 1f));
-                DrawRect(texture, 0, 0, 64, 3, new Color(0.41f, 0.49f, 0.65f, 1f));
-                DrawRect(texture, 0, 31, 64, 2, new Color(0.41f, 0.49f, 0.65f, 1f));
-                DrawRect(texture, 31, 0, 2, 64, new Color(0.41f, 0.49f, 0.65f, 1f));
+                Clear(texture, new Color(0.52f, 0.61f, 0.77f, 1f));
+                Color grout = new Color(0.39f, 0.47f, 0.63f, 1f);
+                DrawRect(texture, 0, 0, 64, 2, grout);
+                DrawRect(texture, 0, 31, 64, 2, grout);
+                DrawRect(texture, 0, 62, 64, 2, grout);
+                DrawRect(texture, 0, 0, 2, 64, grout);
+                DrawRect(texture, 31, 0, 2, 64, grout);
+                DrawRect(texture, 62, 0, 2, 64, grout);
                 DrawRect(texture, 6, 46, 22, 4, new Color(0.62f, 0.70f, 0.85f, 1f));
                 DrawRect(texture, 36, 16, 22, 4, new Color(0.62f, 0.70f, 0.85f, 1f));
+                DrawRect(texture, 14, 14, 8, 8, new Color(0.45f, 0.54f, 0.70f, 1f));
             });
 
             SaveSpriteTexture("Table_Desk.png", 96, 64, texture =>
             {
                 Clear(texture, Color.clear);
-                DrawRect(texture, 6, 8, 84, 48, new Color(0.45f, 0.28f, 0.14f, 1f));
-                DrawRect(texture, 14, 16, 68, 32, new Color(0.62f, 0.43f, 0.22f, 1f));
+                DrawRect(texture, 4, 6, 88, 50, new Color(0.20f, 0.12f, 0.07f, 1f));
+                DrawRect(texture, 8, 10, 80, 42, new Color(0.45f, 0.28f, 0.14f, 1f));
+                DrawRect(texture, 16, 18, 64, 24, new Color(0.64f, 0.45f, 0.24f, 1f));
+                DrawRect(texture, 18, 46, 12, 8, new Color(0.25f, 0.15f, 0.08f, 1f));
+                DrawRect(texture, 66, 46, 12, 8, new Color(0.25f, 0.15f, 0.08f, 1f));
+                DrawRect(texture, 24, 22, 18, 4, new Color(0.83f, 0.74f, 0.44f, 1f));
+                DrawRect(texture, 50, 30, 20, 4, new Color(0.83f, 0.74f, 0.44f, 1f));
             });
         }
 
@@ -292,6 +311,7 @@ namespace DeadlineDescent.EditorTools
             Rigidbody2D enemyBody = enemyObject.AddComponent<Rigidbody2D>();
             enemyBody.gravityScale = 0f;
             enemyBody.freezeRotation = true;
+            enemyBody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
             CircleCollider2D enemyCollider = enemyObject.AddComponent<CircleCollider2D>();
             enemyCollider.radius = 0.40f;
             EnemyController enemy = enemyObject.AddComponent<EnemyController>();
@@ -385,8 +405,8 @@ namespace DeadlineDescent.EditorTools
                 true);
             lecture.roomClearMessage = "Lecture hall clear! The final exit is unlocked.";
 
-            DoorController cafeteriaDoor = CreateDoor("Door_To_Lecture", new Vector2(7.1f, 0f), cafeteria.transform, cafeteria, lecture, false, lecture.playerSpawnPosition);
-            DoorController finalDoor = CreateDoor("Final_Exit", new Vector2(29.1f, 0f), lecture.transform, lecture, null, true, Vector2.zero);
+            DoorController cafeteriaDoor = CreateDoor("Door_To_Lecture", new Vector2(6.9f, 0f), cafeteria.transform, cafeteria, lecture, false, lecture.playerSpawnPosition);
+            DoorController finalDoor = CreateDoor("Final_Exit", new Vector2(28.9f, 0f), lecture.transform, lecture, null, true, Vector2.zero);
 
             EnemyController[] roomOneEnemies =
             {
@@ -401,12 +421,10 @@ namespace DeadlineDescent.EditorTools
                 CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_C", new Vector2(19f, -1.4f), 2.35f)
             };
 
-            CreateProp("Cafeteria_Table_A", cafeteria.transform, new Vector2(-1.7f, 1.8f), new Vector2(1.4f, 0.8f));
-            CreateProp("Cafeteria_Table_B", cafeteria.transform, new Vector2(-2.4f, -2.0f), new Vector2(1.6f, 0.8f));
-            CreateProp("Cafeteria_Table_C", cafeteria.transform, new Vector2(2.2f, 2.2f), new Vector2(1.3f, 0.75f));
-            CreateProp("Lecture_Desk_A", lecture.transform, new Vector2(21f, 1.8f), new Vector2(1.5f, 0.75f));
-            CreateProp("Lecture_Desk_B", lecture.transform, new Vector2(24.5f, 0f), new Vector2(1.5f, 0.75f));
-            CreateProp("Lecture_Desk_C", lecture.transform, new Vector2(20f, -2.0f), new Vector2(1.5f, 0.75f));
+            CreateProp("Cafeteria_Cover_Table_A", cafeteria.transform, new Vector2(-2.6f, 1.6f), new Vector2(1.55f, 0.85f));
+            CreateProp("Cafeteria_Cover_Table_B", cafeteria.transform, new Vector2(2.5f, -1.6f), new Vector2(1.55f, 0.85f));
+            CreateProp("Lecture_Cover_Desk_A", lecture.transform, new Vector2(20.3f, 1.6f), new Vector2(1.55f, 0.80f));
+            CreateProp("Lecture_Cover_Desk_B", lecture.transform, new Vector2(24.4f, -1.6f), new Vector2(1.55f, 0.80f));
             CreateRoomLabel(cafeteria.transform, "CAFETERIA", new Vector2(0f, 3.7f), new Color(0.10f, 0.25f, 0.12f, 1f));
             CreateRoomLabel(lecture.transform, "LECTURE HALL", new Vector2(22f, 3.7f), new Color(0.08f, 0.16f, 0.36f, 1f));
 
@@ -434,7 +452,7 @@ namespace DeadlineDescent.EditorTools
             room.isFinalRoom = finalRoom;
             room.playerSpawnPosition = center + new Vector2(-5.9f, 0f);
             room.playerBoundsCenter = center;
-            room.playerBoundsSize = new Vector2(14.1f, 7.4f);
+            room.playerBoundsSize = new Vector2(14.0f, 7.2f);
             room.cameraBoundsCenter = center;
             room.cameraBoundsSize = new Vector2(16f, 9f);
 
@@ -447,10 +465,14 @@ namespace DeadlineDescent.EditorTools
             floorRenderer.size = new Vector2(16f, 9f);
             floorRenderer.sortingOrder = -10;
 
-            CreateWall("Wall_North", roomObject.transform, center + new Vector2(0f, 4.65f), new Vector2(16.5f, 0.5f));
-            CreateWall("Wall_South", roomObject.transform, center + new Vector2(0f, -4.65f), new Vector2(16.5f, 0.5f));
-            CreateWall("Wall_West", roomObject.transform, center + new Vector2(-8.25f, 0f), new Vector2(0.5f, 9f));
-            CreateWall("Wall_East", roomObject.transform, center + new Vector2(8.25f, 0f), new Vector2(0.5f, 9f));
+            CreateWall("Wall_North", roomObject.transform, center + new Vector2(0f, 4.8f), new Vector2(17.0f, 0.65f));
+            CreateWall("Wall_South", roomObject.transform, center + new Vector2(0f, -4.8f), new Vector2(17.0f, 0.65f));
+            CreateWall("Wall_West", roomObject.transform, center + new Vector2(-8.5f, 0f), new Vector2(0.65f, 9.6f));
+            CreateWall("Wall_East", roomObject.transform, center + new Vector2(8.5f, 0f), new Vector2(0.65f, 9.6f));
+            CreateWall("Wall_Corner_NW", roomObject.transform, center + new Vector2(-8.5f, 4.8f), new Vector2(0.75f, 0.75f));
+            CreateWall("Wall_Corner_NE", roomObject.transform, center + new Vector2(8.5f, 4.8f), new Vector2(0.75f, 0.75f));
+            CreateWall("Wall_Corner_SW", roomObject.transform, center + new Vector2(-8.5f, -4.8f), new Vector2(0.75f, 0.75f));
+            CreateWall("Wall_Corner_SE", roomObject.transform, center + new Vector2(8.5f, -4.8f), new Vector2(0.75f, 0.75f));
 
             return room;
         }
@@ -508,6 +530,9 @@ namespace DeadlineDescent.EditorTools
             renderer.drawMode = SpriteDrawMode.Sliced;
             renderer.size = size;
             renderer.sortingOrder = 2;
+            BoxCollider2D collider = prop.AddComponent<BoxCollider2D>();
+            collider.size = new Vector2(size.x * 0.92f, size.y * 0.78f);
+            collider.offset = new Vector2(0f, -size.y * 0.04f);
         }
 
         private static void CreateRoomLabel(Transform parent, string label, Vector2 position, Color color)
