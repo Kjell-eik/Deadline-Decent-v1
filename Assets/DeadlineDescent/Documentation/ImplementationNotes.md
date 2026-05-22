@@ -1,11 +1,11 @@
 # Deadline Descent Implementation Notes
 
-This Unity project is a polished vertical slice for the CSE360 Production GDD. It keeps the original gameplay scope small: clear two connected student-life rooms, survive with 3 health, and reach the final exit.
+This Unity project is a polished vertical slice for the CSE360 Production GDD. It keeps the original gameplay scope small: clear connected student-life rooms, survive with 3 health, and reach the final exit.
 
 ## Scenes
 
 - `Assets/DeadlineDescent/Scenes/MainMenu.unity`: title screen, goal, controls, Start, and Exit.
-- `Assets/DeadlineDescent/Scenes/GameScene.unity`: the playable game with Room 1 - Cafeteria and Room 2 - Lecture Hall.
+- `Assets/DeadlineDescent/Scenes/GameScene.unity`: the playable game with Room 1 - Cafeteria, Room 2 - Lecture Hall, and Room 3 - Student Apartment.
 
 Both scenes are included in Build Settings. The menu loads `GameScene`, and restart reloads `GameScene`.
 
@@ -15,9 +15,10 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 2. Enter the cafeteria.
 3. Move, dodge, and shoot professor enemies.
 4. When all enemies in the room are defeated, the door turns green and unlocks.
-5. Enter the lecture hall and clear the second room.
-6. Enter the final green exit to win.
-7. If health reaches 0, the game over panel appears.
+5. After clearing the cafeteria, choose the lecture hall door or the study room door.
+6. Cleared rooms unlock their return doors, so the player can move back through completed rooms.
+7. Clear the lecture hall and enter the final green exit to win.
+8. If health reaches 0, the game over panel appears.
 
 ## Controls
 
@@ -39,6 +40,7 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 - `AudioManager`: event sound effects and quiet background loop.
 - `CameraController`: follows the player and clamps to the active room.
 - `SimplePixelBobAnimator`: tiny idle/walk or floating motion for readable pixel characters.
+- `DirectionalSpriteAnimator`: selects simple directional idle/walk Animator states from character movement.
 
 ## Feedback And UI
 
@@ -46,7 +48,8 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 - Objective text states the current room goal.
 - A short feedback banner confirms room entry, locked doors, room clear, and door unlocks.
 - Player damage and enemy hits use visual flash feedback.
-- Player and professor visuals use simple pixel/chibi bob animation, not a complex Animator system.
+- Player and professor visuals use simple directional sprite-swap clips on the `PixelVisual` child, plus a small bob animation on that same child transform.
+- Directional walk/idle clips use readable pixel timing around 5 FPS.
 - Locked doors are red; unlocked doors are green and pulse when opened.
 - End panels clearly explain win/game over and restart.
 
@@ -54,7 +57,7 @@ Both scenes are included in Build Settings. The menu loads `GameScene`, and rest
 
 - Each room uses a tiled floor sprite, a continuous wall border, and a small number of cover props.
 - `Wall_North`, `Wall_South`, `Wall_West`, `Wall_East`, and the four corner wall pieces in each room have solid `BoxCollider2D` components.
-- Cafeteria tables and lecture desks are intentional cover props with solid `BoxCollider2D` components.
+- Cafeteria tables, lecture desks, and study room cover props are intentional cover props with solid `BoxCollider2D` components.
 - Projectiles are trigger colliders, but they destroy themselves when touching a non-trigger wall or cover prop.
 - Doors use trigger `BoxCollider2D` components so the player can interact with them after the room is cleared.
 
