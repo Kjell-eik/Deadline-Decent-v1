@@ -1,0 +1,741 @@
+using System;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Build;
+using UnityEditor.Events;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
+
+namespace DeadlineDescent.EditorTools
+{
+    public static class DeadlineDescentProjectGenerator
+    {
+        private const string Root = "Assets/DeadlineDescent";
+        private const string SpriteFolder = Root + "/Sprites";
+        private const string AudioFolder = Root + "/Audio";
+        private const string PrefabFolder = Root + "/Prefabs";
+        private const string SceneFolder = Root + "/Scenes";
+        private const string FigureFolder = Root + "/Documentation/Figures";
+
+        private const string PlayerPrefabPath = PrefabFolder + "/StudentPlayer.prefab";
+        private const string EnemyPrefabPath = PrefabFolder + "/ProfessorEnemy.prefab";
+        private const string ProjectilePrefabPath = PrefabFolder + "/PlayerProjectile.prefab";
+        private const string DoorPrefabPath = PrefabFolder + "/Door.prefab";
+
+        [MenuItem("Deadline Descent/Generate Full Project")]
+        public static void GenerateAll()
+        {
+            EnsureFolders();
+            PlayerSettings.companyName = "CSE360";
+            PlayerSettings.productName = "Deadline Descent";
+            PlayerSettings.SetApplicationIdentifier(NamedBuildTarget.Standalone, "com.stefanjahren.deadlinedescent");
+
+            CreateSpriteAssets();
+            CreateAudioAssets();
+            CreateFigureAssets();
+            CreatePrefabs();
+            CreateMainMenuScene();
+            CreateGameScene();
+            ConfigureBuildScenes();
+
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            Debug.Log("Deadline Descent project generation complete.");
+        }
+
+        private static void EnsureFolders()
+        {
+            string[] folders =
+            {
+                Root,
+                Root + "/Scripts",
+                Root + "/Editor",
+                SpriteFolder,
+                AudioFolder,
+                PrefabFolder,
+                SceneFolder,
+                Root + "/UI",
+                Root + "/Documentation",
+                FigureFolder
+            };
+
+            foreach (string folder in folders)
+            {
+                if (!AssetDatabase.IsValidFolder(folder))
+                {
+                    string parent = Path.GetDirectoryName(folder)?.Replace("\\", "/");
+                    string name = Path.GetFileName(folder);
+                    AssetDatabase.CreateFolder(parent ?? "Assets", name);
+                }
+            }
+        }
+
+        private static void CreateSpriteAssets()
+        {
+            SaveSpriteTexture("Player_Student.png", 128, 128, texture =>
+            {
+                Clear(texture, Color.clear);
+                DrawCircle(texture, 64, 64, 46, new Color(0.12f, 0.47f, 0.95f, 1f));
+                DrawCircle(texture, 64, 82, 18, new Color(0.98f, 0.82f, 0.42f, 1f));
+                DrawRect(texture, 36, 26, 56, 20, new Color(0.05f, 0.16f, 0.36f, 1f));
+                DrawRect(texture, 88, 48, 16, 34, new Color(0.95f, 0.2f, 0.25f, 1f));
+            });
+
+            SaveSpriteTexture("Enemy_Professor.png", 128, 128, texture =>
+            {
+                Clear(texture, Color.clear);
+                DrawCircle(texture, 64, 62, 44, new Color(0.58f, 0.12f, 0.18f, 1f));
+                DrawCircle(texture, 64, 84, 18, new Color(0.95f, 0.78f, 0.58f, 1f));
+                DrawRect(texture, 42, 86, 44, 8, Color.white);
+                DrawRect(texture, 36, 28, 56, 16, new Color(0.12f, 0.08f, 0.09f, 1f));
+            });
+
+            SaveSpriteTexture("Projectile_Note.png", 64, 32, texture =>
+            {
+                Clear(texture, Color.clear);
+                DrawRect(texture, 8, 8, 48, 16, new Color(1f, 0.9f, 0.2f, 1f));
+                DrawRect(texture, 46, 10, 6, 12, new Color(1f, 0.55f, 0.05f, 1f));
+            });
+
+            SaveSpriteTexture("Door.png", 128, 160, texture =>
+            {
+                Clear(texture, Color.clear);
+                DrawRect(texture, 28, 10, 72, 140, Color.white);
+                DrawRect(texture, 38, 20, 52, 120, new Color(0.8f, 0.8f, 0.82f, 1f));
+                DrawCircle(texture, 78, 78, 5, new Color(0.08f, 0.08f, 0.08f, 1f));
+            });
+
+            SaveSpriteTexture("Wall_Block.png", 64, 64, texture =>
+            {
+                Clear(texture, new Color(0.32f, 0.34f, 0.37f, 1f));
+                DrawRect(texture, 0, 30, 64, 4, new Color(0.18f, 0.19f, 0.21f, 1f));
+                DrawRect(texture, 30, 0, 4, 32, new Color(0.18f, 0.19f, 0.21f, 1f));
+                DrawRect(texture, 12, 34, 4, 30, new Color(0.18f, 0.19f, 0.21f, 1f));
+                DrawRect(texture, 46, 34, 4, 30, new Color(0.18f, 0.19f, 0.21f, 1f));
+            });
+
+            SaveSpriteTexture("Floor_Cafeteria.png", 64, 64, texture =>
+            {
+                Clear(texture, new Color(0.62f, 0.69f, 0.57f, 1f));
+                DrawRect(texture, 0, 0, 64, 3, new Color(0.52f, 0.58f, 0.48f, 1f));
+                DrawRect(texture, 0, 31, 64, 2, new Color(0.52f, 0.58f, 0.48f, 1f));
+                DrawRect(texture, 31, 0, 2, 64, new Color(0.52f, 0.58f, 0.48f, 1f));
+            });
+
+            SaveSpriteTexture("Floor_Lecture.png", 64, 64, texture =>
+            {
+                Clear(texture, new Color(0.54f, 0.61f, 0.76f, 1f));
+                DrawRect(texture, 0, 0, 64, 3, new Color(0.43f, 0.49f, 0.62f, 1f));
+                DrawRect(texture, 0, 31, 64, 2, new Color(0.43f, 0.49f, 0.62f, 1f));
+                DrawRect(texture, 31, 0, 2, 64, new Color(0.43f, 0.49f, 0.62f, 1f));
+            });
+
+            SaveSpriteTexture("Table_Desk.png", 96, 64, texture =>
+            {
+                Clear(texture, Color.clear);
+                DrawRect(texture, 6, 8, 84, 48, new Color(0.45f, 0.28f, 0.14f, 1f));
+                DrawRect(texture, 14, 16, 68, 32, new Color(0.62f, 0.43f, 0.22f, 1f));
+            });
+        }
+
+        private static void CreateAudioAssets()
+        {
+            WriteToneWav(AudioFolder + "/Shoot.wav", 880f, 0.08f, 0.28f);
+            WriteToneWav(AudioFolder + "/EnemyHit.wav", 520f, 0.08f, 0.28f);
+            WriteToneWav(AudioFolder + "/PlayerHit.wav", 180f, 0.16f, 0.34f);
+            WriteToneWav(AudioFolder + "/EnemyDefeated.wav", 660f, 0.18f, 0.30f);
+            WriteToneWav(AudioFolder + "/DoorUnlock.wav", 740f, 0.20f, 0.24f);
+            WriteToneWav(AudioFolder + "/Win.wav", 940f, 0.28f, 0.24f);
+            WriteToneWav(AudioFolder + "/GameOver.wav", 120f, 0.35f, 0.30f);
+            AssetDatabase.Refresh();
+        }
+
+        private static void CreateFigureAssets()
+        {
+            WriteSvg("CoreLoop.svg",
+                "Decision", "Move / Shoot", "System Update", "Feedback",
+                "Observe room, choose action, resolve movement, enemies, projectiles, health, and doors.");
+
+            WriteSvg("StateFlow.svg",
+                "Main Menu", "Playing", "Game Over", "Win",
+                "Space starts, health reaching 0 loses, final exit wins, R restarts.");
+
+            WriteSvg("RoomProgression.svg",
+                "Cafeteria", "Unlocked Door", "Lecture Room", "Final Exit",
+                "Clear each room before the next door becomes available.");
+        }
+
+        private static void CreatePrefabs()
+        {
+            Sprite playerSprite = LoadSprite("Player_Student.png");
+            Sprite enemySprite = LoadSprite("Enemy_Professor.png");
+            Sprite projectileSprite = LoadSprite("Projectile_Note.png");
+            Sprite doorSprite = LoadSprite("Door.png");
+
+            GameObject projectileObject = new GameObject("PlayerProjectile");
+            SpriteRenderer projectileRenderer = projectileObject.AddComponent<SpriteRenderer>();
+            projectileRenderer.sprite = projectileSprite;
+            projectileRenderer.sortingOrder = 10;
+            Rigidbody2D projectileBody = projectileObject.AddComponent<Rigidbody2D>();
+            projectileBody.bodyType = RigidbodyType2D.Kinematic;
+            projectileBody.gravityScale = 0f;
+            CircleCollider2D projectileCollider = projectileObject.AddComponent<CircleCollider2D>();
+            projectileCollider.isTrigger = true;
+            projectileCollider.radius = 0.16f;
+            Projectile projectile = projectileObject.AddComponent<Projectile>();
+            projectile.speed = 8f;
+            projectile.damage = 1;
+            projectile.lifetime = 2f;
+            SavePrefab(projectileObject, ProjectilePrefabPath);
+
+            Projectile projectilePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(ProjectilePrefabPath).GetComponent<Projectile>();
+
+            GameObject playerObject = new GameObject("StudentPlayer");
+            playerObject.tag = "Player";
+            SpriteRenderer playerRenderer = playerObject.AddComponent<SpriteRenderer>();
+            playerRenderer.sprite = playerSprite;
+            playerRenderer.sortingOrder = 5;
+            Rigidbody2D playerBody = playerObject.AddComponent<Rigidbody2D>();
+            playerBody.gravityScale = 0f;
+            playerBody.freezeRotation = true;
+            playerBody.collisionDetectionMode = CollisionDetectionMode2D.Continuous;
+            CircleCollider2D playerCollider = playerObject.AddComponent<CircleCollider2D>();
+            playerCollider.radius = 0.38f;
+            PlayerController playerController = playerObject.AddComponent<PlayerController>();
+            playerController.speed = 5f;
+            PlayerShooting shooting = playerObject.AddComponent<PlayerShooting>();
+            shooting.projectilePrefab = projectilePrefab;
+            shooting.playerController = playerController;
+            GameObject firePoint = new GameObject("FirePoint");
+            firePoint.transform.SetParent(playerObject.transform);
+            firePoint.transform.localPosition = new Vector3(0.55f, 0f, 0f);
+            shooting.firePoint = firePoint.transform;
+            SavePrefab(playerObject, PlayerPrefabPath);
+
+            GameObject enemyObject = new GameObject("ProfessorEnemy");
+            SpriteRenderer enemyRenderer = enemyObject.AddComponent<SpriteRenderer>();
+            enemyRenderer.sprite = enemySprite;
+            enemyRenderer.sortingOrder = 4;
+            Rigidbody2D enemyBody = enemyObject.AddComponent<Rigidbody2D>();
+            enemyBody.gravityScale = 0f;
+            enemyBody.freezeRotation = true;
+            CircleCollider2D enemyCollider = enemyObject.AddComponent<CircleCollider2D>();
+            enemyCollider.radius = 0.40f;
+            EnemyController enemy = enemyObject.AddComponent<EnemyController>();
+            enemy.maxHealth = 2;
+            enemy.speed = 2.2f;
+            SavePrefab(enemyObject, EnemyPrefabPath);
+
+            GameObject doorObject = new GameObject("Door");
+            SpriteRenderer doorRenderer = doorObject.AddComponent<SpriteRenderer>();
+            doorRenderer.sprite = doorSprite;
+            doorRenderer.sortingOrder = 3;
+            BoxCollider2D doorCollider = doorObject.AddComponent<BoxCollider2D>();
+            doorCollider.isTrigger = true;
+            doorCollider.size = new Vector2(1.1f, 1.4f);
+            doorObject.AddComponent<DoorController>();
+            SavePrefab(doorObject, DoorPrefabPath);
+        }
+
+        private static void CreateMainMenuScene()
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            scene.name = "MainMenu";
+
+            Camera camera = CreateCamera("Main Camera", new Vector3(0f, 0f, -10f), 5f, new Color(0.08f, 0.1f, 0.15f, 1f));
+            camera.gameObject.AddComponent<AudioListener>();
+            GameObject controllerObject = new GameObject("MenuController");
+            MenuController controller = controllerObject.AddComponent<MenuController>();
+
+            Canvas canvas = CreateCanvas("MenuCanvas");
+            CreateText(canvas.transform, "TitleText", "DEADLINE DESCENT", 48, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.72f), new Vector2(0.5f, 0.72f), new Vector2(760f, 90f), Color.white);
+            CreateText(canvas.transform, "SubtitleText", "Clear student-life rooms before the deadline catches you.", 22, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.61f), new Vector2(0.5f, 0.61f), new Vector2(820f, 60f), new Color(0.83f, 0.9f, 1f, 1f));
+            CreateText(canvas.transform, "ControlsText", "Move: WASD / Arrows    Shoot: Space / Left Mouse    Restart: R", 18, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.25f), new Vector2(0.5f, 0.25f), new Vector2(900f, 50f), new Color(0.86f, 0.88f, 0.9f, 1f));
+
+            Button startButton = CreateButton(canvas.transform, "StartButton", "Start", new Vector2(0.5f, 0.45f), new Vector2(220f, 58f), new Color(0.16f, 0.55f, 0.36f, 1f));
+            UnityEventTools.AddPersistentListener(startButton.onClick, controller.StartGame);
+
+            Button exitButton = CreateButton(canvas.transform, "ExitButton", "Exit", new Vector2(0.5f, 0.35f), new Vector2(220f, 50f), new Color(0.48f, 0.17f, 0.19f, 1f));
+            UnityEventTools.AddPersistentListener(exitButton.onClick, controller.ExitGame);
+
+            CreateEventSystem();
+            EditorSceneManager.SaveScene(scene, SceneFolder + "/MainMenu.unity");
+        }
+
+        private static void CreateGameScene()
+        {
+            Scene scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            scene.name = "GameScene";
+
+            Camera camera = CreateCamera("Main Camera", new Vector3(0f, 0f, -10f), 5f, new Color(0.12f, 0.14f, 0.18f, 1f));
+            camera.gameObject.AddComponent<AudioListener>();
+
+            GameObject playerPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PlayerPrefabPath);
+            GameObject enemyPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(EnemyPrefabPath);
+            GameObject playerObject = (GameObject)PrefabUtility.InstantiatePrefab(playerPrefab);
+            playerObject.name = "StudentPlayer";
+            playerObject.transform.position = new Vector3(-5.8f, 0f, 0f);
+            PlayerController player = playerObject.GetComponent<PlayerController>();
+
+            CameraController cameraController = camera.gameObject.AddComponent<CameraController>();
+            cameraController.target = playerObject.transform;
+
+            AudioManager audioManager = CreateAudioManager();
+            UIManager uiManager = CreateGameplayUi();
+
+            GameObject gameManagerObject = new GameObject("GameManager");
+            GameManager gameManager = gameManagerObject.AddComponent<GameManager>();
+            gameManager.maxHealth = 3;
+            gameManager.uiManager = uiManager;
+            gameManager.audioManager = audioManager;
+            gameManager.player = player;
+            gameManager.cameraController = cameraController;
+
+            RoomManager cafeteria = CreateRoom(
+                "Room_1_Cafeteria",
+                new Vector2(0f, 0f),
+                LoadSprite("Floor_Cafeteria.png"),
+                "Clear the cafeteria",
+                "Enter the unlocked lecture door",
+                false);
+
+            RoomManager lecture = CreateRoom(
+                "Room_2_Lecture",
+                new Vector2(22f, 0f),
+                LoadSprite("Floor_Lecture.png"),
+                "Clear the lecture room",
+                "Enter the final exit",
+                true);
+
+            DoorController cafeteriaDoor = CreateDoor("Door_To_Lecture", new Vector2(7.1f, 0f), cafeteria.transform, cafeteria, lecture, false, lecture.playerSpawnPosition);
+            DoorController finalDoor = CreateDoor("Final_Exit", new Vector2(29.1f, 0f), lecture.transform, lecture, null, true, Vector2.zero);
+
+            EnemyController[] roomOneEnemies =
+            {
+                CreateEnemy(enemyPrefab, cafeteria.transform, "Professor_Cafeteria_A", new Vector2(2.0f, 1.4f), 2.2f),
+                CreateEnemy(enemyPrefab, cafeteria.transform, "Professor_Cafeteria_B", new Vector2(2.5f, -1.5f), 2.2f)
+            };
+
+            EnemyController[] roomTwoEnemies =
+            {
+                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_A", new Vector2(22f, 2.1f), 2.8f),
+                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_B", new Vector2(25f, -1.8f), 2.8f),
+                CreateEnemy(enemyPrefab, lecture.transform, "Professor_Lecture_C", new Vector2(19f, -1.4f), 2.8f)
+            };
+
+            CreateProp("Cafeteria_Table_A", cafeteria.transform, new Vector2(-1.7f, 1.8f), new Vector2(1.4f, 0.8f));
+            CreateProp("Cafeteria_Table_B", cafeteria.transform, new Vector2(-2.4f, -2.0f), new Vector2(1.6f, 0.8f));
+            CreateProp("Lecture_Desk_A", lecture.transform, new Vector2(21f, 1.8f), new Vector2(1.5f, 0.75f));
+            CreateProp("Lecture_Desk_B", lecture.transform, new Vector2(24.5f, 0f), new Vector2(1.5f, 0.75f));
+            CreateProp("Lecture_Desk_C", lecture.transform, new Vector2(20f, -2.0f), new Vector2(1.5f, 0.75f));
+
+            cafeteria.doors = new[] { cafeteriaDoor };
+            cafeteria.enemies = roomOneEnemies;
+            lecture.doors = new[] { finalDoor };
+            lecture.enemies = roomTwoEnemies;
+            gameManager.startingRoom = cafeteria;
+
+            lecture.gameObject.SetActive(false);
+
+            CreateEventSystem();
+            EditorSceneManager.SaveScene(scene, SceneFolder + "/GameScene.unity");
+        }
+
+        private static RoomManager CreateRoom(string name, Vector2 center, Sprite floorSprite, string clearObjective, string unlockedObjective, bool finalRoom)
+        {
+            GameObject roomObject = new GameObject(name);
+            roomObject.transform.position = center;
+
+            RoomManager room = roomObject.AddComponent<RoomManager>();
+            room.roomName = name;
+            room.clearObjective = clearObjective;
+            room.unlockedObjective = unlockedObjective;
+            room.isFinalRoom = finalRoom;
+            room.playerSpawnPosition = center + new Vector2(-5.9f, 0f);
+            room.playerBoundsCenter = center;
+            room.playerBoundsSize = new Vector2(14.1f, 7.4f);
+            room.cameraBoundsCenter = center;
+            room.cameraBoundsSize = new Vector2(16f, 9f);
+
+            GameObject floor = new GameObject("Floor");
+            floor.transform.SetParent(roomObject.transform);
+            floor.transform.position = center;
+            SpriteRenderer floorRenderer = floor.AddComponent<SpriteRenderer>();
+            floorRenderer.sprite = floorSprite;
+            floorRenderer.drawMode = SpriteDrawMode.Tiled;
+            floorRenderer.size = new Vector2(16f, 9f);
+            floorRenderer.sortingOrder = -10;
+
+            CreateWall("Wall_North", roomObject.transform, center + new Vector2(0f, 4.65f), new Vector2(16.5f, 0.5f));
+            CreateWall("Wall_South", roomObject.transform, center + new Vector2(0f, -4.65f), new Vector2(16.5f, 0.5f));
+            CreateWall("Wall_West", roomObject.transform, center + new Vector2(-8.25f, 0f), new Vector2(0.5f, 9f));
+            CreateWall("Wall_East", roomObject.transform, center + new Vector2(8.25f, 0f), new Vector2(0.5f, 9f));
+
+            return room;
+        }
+
+        private static DoorController CreateDoor(string name, Vector2 position, Transform parent, RoomManager sourceRoom, RoomManager targetRoom, bool finalExit, Vector2 targetSpawn)
+        {
+            GameObject doorPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(DoorPrefabPath);
+            GameObject doorObject = (GameObject)PrefabUtility.InstantiatePrefab(doorPrefab);
+            doorObject.name = name;
+            doorObject.transform.SetParent(parent);
+            doorObject.transform.position = position;
+            DoorController door = doorObject.GetComponent<DoorController>();
+            door.sourceRoom = sourceRoom;
+            door.targetRoom = targetRoom;
+            door.finalExit = finalExit;
+            door.startsLocked = true;
+            door.targetSpawnPosition = targetSpawn;
+            door.SetLocked(true);
+            return door;
+        }
+
+        private static EnemyController CreateEnemy(GameObject enemyPrefab, Transform parent, string name, Vector2 position, float speed)
+        {
+            GameObject enemyObject = (GameObject)PrefabUtility.InstantiatePrefab(enemyPrefab);
+            enemyObject.name = name;
+            enemyObject.transform.SetParent(parent);
+            enemyObject.transform.position = position;
+            EnemyController enemy = enemyObject.GetComponent<EnemyController>();
+            enemy.speed = speed;
+            enemy.maxHealth = 2;
+            return enemy;
+        }
+
+        private static void CreateWall(string name, Transform parent, Vector2 position, Vector2 size)
+        {
+            GameObject wall = new GameObject(name);
+            wall.transform.SetParent(parent);
+            wall.transform.position = position;
+            SpriteRenderer renderer = wall.AddComponent<SpriteRenderer>();
+            renderer.sprite = LoadSprite("Wall_Block.png");
+            renderer.drawMode = SpriteDrawMode.Tiled;
+            renderer.size = size;
+            renderer.sortingOrder = 1;
+            BoxCollider2D collider = wall.AddComponent<BoxCollider2D>();
+            collider.size = size;
+        }
+
+        private static void CreateProp(string name, Transform parent, Vector2 position, Vector2 size)
+        {
+            GameObject prop = new GameObject(name);
+            prop.transform.SetParent(parent);
+            prop.transform.position = position;
+            SpriteRenderer renderer = prop.AddComponent<SpriteRenderer>();
+            renderer.sprite = LoadSprite("Table_Desk.png");
+            renderer.drawMode = SpriteDrawMode.Sliced;
+            renderer.size = size;
+            renderer.sortingOrder = 2;
+            BoxCollider2D collider = prop.AddComponent<BoxCollider2D>();
+            collider.size = size;
+        }
+
+        private static AudioManager CreateAudioManager()
+        {
+            GameObject audioObject = new GameObject("AudioManager");
+            AudioSource source = audioObject.AddComponent<AudioSource>();
+            source.playOnAwake = false;
+            source.volume = 0.55f;
+            AudioManager manager = audioObject.AddComponent<AudioManager>();
+            manager.audioSource = source;
+            manager.shootClip = LoadAudio("Shoot.wav");
+            manager.enemyHitClip = LoadAudio("EnemyHit.wav");
+            manager.playerHitClip = LoadAudio("PlayerHit.wav");
+            manager.enemyDefeatedClip = LoadAudio("EnemyDefeated.wav");
+            manager.doorUnlockClip = LoadAudio("DoorUnlock.wav");
+            manager.winClip = LoadAudio("Win.wav");
+            manager.gameOverClip = LoadAudio("GameOver.wav");
+            return manager;
+        }
+
+        private static UIManager CreateGameplayUi()
+        {
+            Canvas canvas = CreateCanvas("GameCanvas");
+            GameObject hud = CreatePanel(canvas.transform, "HUDPanel", new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(390f, 104f), new Vector2(205f, -62f), new Color(0f, 0f, 0f, 0.45f));
+            Text health = CreateText(hud.transform, "HealthText", "Health: 3/3", 22, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(340f, 38f), Color.white);
+            health.rectTransform.anchoredPosition = new Vector2(18f, -26f);
+            Text objective = CreateText(hud.transform, "ObjectiveText", "Clear the room", 18, TextAnchor.MiddleLeft, new Vector2(0f, 1f), new Vector2(0f, 1f), new Vector2(350f, 42f), new Color(0.92f, 0.96f, 1f, 1f));
+            objective.rectTransform.anchoredPosition = new Vector2(18f, -68f);
+
+            GameObject messagePanel = CreatePanel(canvas.transform, "MessagePanel", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), new Vector2(560f, 280f), Vector2.zero, new Color(0.03f, 0.04f, 0.06f, 0.88f));
+            Text title = CreateText(messagePanel.transform, "MessageTitleText", "Game Over", 38, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.76f), new Vector2(0.5f, 0.76f), new Vector2(500f, 60f), Color.white);
+            Text body = CreateText(messagePanel.transform, "MessageBodyText", "Press R to restart", 20, TextAnchor.MiddleCenter, new Vector2(0.5f, 0.52f), new Vector2(0.5f, 0.52f), new Vector2(500f, 90f), new Color(0.88f, 0.92f, 0.96f, 1f));
+            Button restart = CreateButton(messagePanel.transform, "RestartButton", "Restart", new Vector2(0.35f, 0.22f), new Vector2(180f, 48f), new Color(0.16f, 0.55f, 0.36f, 1f));
+            Button menu = CreateButton(messagePanel.transform, "MenuButton", "Menu", new Vector2(0.65f, 0.22f), new Vector2(180f, 48f), new Color(0.22f, 0.31f, 0.48f, 1f));
+            messagePanel.SetActive(false);
+
+            GameObject uiObject = new GameObject("UIManager");
+            UIManager ui = uiObject.AddComponent<UIManager>();
+            ui.hudPanel = hud;
+            ui.messagePanel = messagePanel;
+            ui.healthText = health;
+            ui.objectiveText = objective;
+            ui.messageTitleText = title;
+            ui.messageBodyText = body;
+            ui.restartButton = restart;
+            ui.menuButton = menu;
+            return ui;
+        }
+
+        private static Camera CreateCamera(string name, Vector3 position, float size, Color background)
+        {
+            GameObject cameraObject = new GameObject(name);
+            cameraObject.tag = "MainCamera";
+            cameraObject.transform.position = position;
+            Camera camera = cameraObject.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = size;
+            camera.backgroundColor = background;
+            return camera;
+        }
+
+        private static Canvas CreateCanvas(string name)
+        {
+            GameObject canvasObject = new GameObject(name);
+            Canvas canvas = canvasObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            CanvasScaler scaler = canvasObject.AddComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+            canvasObject.AddComponent<GraphicRaycaster>();
+            return canvas;
+        }
+
+        private static GameObject CreatePanel(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Vector2 size, Vector2 anchoredPosition, Color color)
+        {
+            GameObject panel = new GameObject(name);
+            panel.transform.SetParent(parent, false);
+            RectTransform rect = panel.AddComponent<RectTransform>();
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = anchoredPosition;
+            Image image = panel.AddComponent<Image>();
+            image.color = color;
+            return panel;
+        }
+
+        private static Text CreateText(Transform parent, string name, string value, int fontSize, TextAnchor alignment, Vector2 anchorMin, Vector2 anchorMax, Vector2 size, Color color)
+        {
+            GameObject textObject = new GameObject(name);
+            textObject.transform.SetParent(parent, false);
+            Text text = textObject.AddComponent<Text>();
+            text.text = value;
+            text.font = GetFont();
+            text.fontSize = fontSize;
+            text.alignment = alignment;
+            text.color = color;
+            text.horizontalOverflow = HorizontalWrapMode.Wrap;
+            text.verticalOverflow = VerticalWrapMode.Truncate;
+            RectTransform rect = text.rectTransform;
+            rect.anchorMin = anchorMin;
+            rect.anchorMax = anchorMax;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = Vector2.zero;
+            return text;
+        }
+
+        private static Button CreateButton(Transform parent, string name, string label, Vector2 anchor, Vector2 size, Color color)
+        {
+            GameObject buttonObject = new GameObject(name);
+            buttonObject.transform.SetParent(parent, false);
+            Image image = buttonObject.AddComponent<Image>();
+            image.color = color;
+            Button button = buttonObject.AddComponent<Button>();
+            RectTransform rect = buttonObject.GetComponent<RectTransform>();
+            rect.anchorMin = anchor;
+            rect.anchorMax = anchor;
+            rect.sizeDelta = size;
+            rect.anchoredPosition = Vector2.zero;
+
+            Text text = CreateText(buttonObject.transform, "Text", label, 22, TextAnchor.MiddleCenter, Vector2.zero, Vector2.one, Vector2.zero, Color.white);
+            text.rectTransform.offsetMin = Vector2.zero;
+            text.rectTransform.offsetMax = Vector2.zero;
+            return button;
+        }
+
+        private static void CreateEventSystem()
+        {
+            GameObject eventSystemObject = new GameObject("EventSystem");
+            eventSystemObject.AddComponent<EventSystem>();
+            eventSystemObject.AddComponent<StandaloneInputModule>();
+        }
+
+        private static Font GetFont()
+        {
+            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (font == null)
+            {
+                font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            }
+
+            return font;
+        }
+
+        private static Sprite LoadSprite(string fileName)
+        {
+            return AssetDatabase.LoadAssetAtPath<Sprite>(SpriteFolder + "/" + fileName);
+        }
+
+        private static AudioClip LoadAudio(string fileName)
+        {
+            return AssetDatabase.LoadAssetAtPath<AudioClip>(AudioFolder + "/" + fileName);
+        }
+
+        private static void SavePrefab(GameObject gameObject, string path)
+        {
+            PrefabUtility.SaveAsPrefabAsset(gameObject, path);
+            UnityEngine.Object.DestroyImmediate(gameObject);
+        }
+
+        private static void ConfigureBuildScenes()
+        {
+            EditorBuildSettings.scenes = new[]
+            {
+                new EditorBuildSettingsScene(SceneFolder + "/MainMenu.unity", true),
+                new EditorBuildSettingsScene(SceneFolder + "/GameScene.unity", true)
+            };
+        }
+
+        private static void SaveSpriteTexture(string fileName, int width, int height, Action<Texture2D> draw)
+        {
+            Texture2D texture = new Texture2D(width, height, TextureFormat.RGBA32, false);
+            draw(texture);
+            texture.Apply();
+
+            string path = SpriteFolder + "/" + fileName;
+            File.WriteAllBytes(path, texture.EncodeToPNG());
+            UnityEngine.Object.DestroyImmediate(texture);
+            AssetDatabase.ImportAsset(path);
+
+            TextureImporter importer = (TextureImporter)AssetImporter.GetAtPath(path);
+            importer.textureType = TextureImporterType.Sprite;
+            importer.spriteImportMode = SpriteImportMode.Single;
+            importer.spritePixelsPerUnit = 100f;
+            importer.mipmapEnabled = false;
+            importer.filterMode = FilterMode.Point;
+            TextureImporterSettings settings = new TextureImporterSettings();
+            importer.ReadTextureSettings(settings);
+            settings.spriteMeshType = SpriteMeshType.FullRect;
+            importer.SetTextureSettings(settings);
+            importer.SaveAndReimport();
+        }
+
+        private static void Clear(Texture2D texture, Color color)
+        {
+            Color[] pixels = new Color[texture.width * texture.height];
+            for (int i = 0; i < pixels.Length; i++)
+            {
+                pixels[i] = color;
+            }
+
+            texture.SetPixels(pixels);
+        }
+
+        private static void DrawRect(Texture2D texture, int x, int y, int width, int height, Color color)
+        {
+            for (int px = Mathf.Max(0, x); px < Mathf.Min(texture.width, x + width); px++)
+            {
+                for (int py = Mathf.Max(0, y); py < Mathf.Min(texture.height, y + height); py++)
+                {
+                    texture.SetPixel(px, py, color);
+                }
+            }
+        }
+
+        private static void DrawCircle(Texture2D texture, int centerX, int centerY, int radius, Color color)
+        {
+            int radiusSquared = radius * radius;
+            for (int x = centerX - radius; x <= centerX + radius; x++)
+            {
+                for (int y = centerY - radius; y <= centerY + radius; y++)
+                {
+                    if (x < 0 || y < 0 || x >= texture.width || y >= texture.height)
+                    {
+                        continue;
+                    }
+
+                    int dx = x - centerX;
+                    int dy = y - centerY;
+                    if (dx * dx + dy * dy <= radiusSquared)
+                    {
+                        texture.SetPixel(x, y, color);
+                    }
+                }
+            }
+        }
+
+        private static void WriteToneWav(string assetPath, float frequency, float seconds, float volume)
+        {
+            const int sampleRate = 44100;
+            int sampleCount = Mathf.CeilToInt(sampleRate * seconds);
+            string fullPath = Path.GetFullPath(assetPath);
+            Directory.CreateDirectory(Path.GetDirectoryName(fullPath));
+
+            using FileStream stream = File.Create(fullPath);
+            using BinaryWriter writer = new BinaryWriter(stream);
+            int byteRate = sampleRate * 2;
+            int dataSize = sampleCount * 2;
+
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("RIFF"));
+            writer.Write(36 + dataSize);
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("WAVE"));
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("fmt "));
+            writer.Write(16);
+            writer.Write((short)1);
+            writer.Write((short)1);
+            writer.Write(sampleRate);
+            writer.Write(byteRate);
+            writer.Write((short)2);
+            writer.Write((short)16);
+            writer.Write(System.Text.Encoding.ASCII.GetBytes("data"));
+            writer.Write(dataSize);
+
+            for (int i = 0; i < sampleCount; i++)
+            {
+                float t = i / (float)sampleRate;
+                float envelope = 1f - i / (float)sampleCount;
+                short sample = (short)(Mathf.Sin(2f * Mathf.PI * frequency * t) * volume * envelope * short.MaxValue);
+                writer.Write(sample);
+            }
+        }
+
+        private static void WriteSvg(string fileName, string a, string b, string c, string d, string caption)
+        {
+            string svg =
+$@"<svg xmlns=""http://www.w3.org/2000/svg"" width=""1000"" height=""420"" viewBox=""0 0 1000 420"">
+  <defs>
+    <marker id=""arrow"" markerWidth=""10"" markerHeight=""10"" refX=""8"" refY=""3"" orient=""auto"" markerUnits=""strokeWidth"">
+      <path d=""M0,0 L0,6 L9,3 z"" fill=""#1d3557"" />
+    </marker>
+  </defs>
+  <rect width=""1000"" height=""420"" fill=""#f5f7fb""/>
+  <text x=""500"" y=""54"" text-anchor=""middle"" font-family=""Arial"" font-size=""28"" fill=""#1d2530"">Deadline Descent Figure</text>
+  <g font-family=""Arial"" font-size=""22"" fill=""#1d2530"" text-anchor=""middle"">
+    <rect x=""70"" y=""140"" width=""180"" height=""92"" rx=""8"" fill=""#b8e0d2"" stroke=""#1d3557"" stroke-width=""3""/>
+    <rect x=""300"" y=""140"" width=""180"" height=""92"" rx=""8"" fill=""#ffd166"" stroke=""#1d3557"" stroke-width=""3""/>
+    <rect x=""530"" y=""140"" width=""180"" height=""92"" rx=""8"" fill=""#a9def9"" stroke=""#1d3557"" stroke-width=""3""/>
+    <rect x=""760"" y=""140"" width=""180"" height=""92"" rx=""8"" fill=""#ffafcc"" stroke=""#1d3557"" stroke-width=""3""/>
+    <text x=""160"" y=""195"">{a}</text>
+    <text x=""390"" y=""195"">{b}</text>
+    <text x=""620"" y=""195"">{c}</text>
+    <text x=""850"" y=""195"">{d}</text>
+  </g>
+  <g stroke=""#1d3557"" stroke-width=""4"" marker-end=""url(#arrow)"">
+    <line x1=""250"" y1=""186"" x2=""292"" y2=""186""/>
+    <line x1=""480"" y1=""186"" x2=""522"" y2=""186""/>
+    <line x1=""710"" y1=""186"" x2=""752"" y2=""186""/>
+  </g>
+  <text x=""500"" y=""315"" text-anchor=""middle"" font-family=""Arial"" font-size=""22"" fill=""#1d2530"">{caption}</text>
+</svg>
+";
+
+            File.WriteAllText(FigureFolder + "/" + fileName, svg);
+        }
+    }
+}
